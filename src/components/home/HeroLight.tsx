@@ -20,7 +20,7 @@ export interface CollagePhotos {
 export function HeroLight({ categories, cities, photos }: { categories: Category[]; cities: City[]; photos: CollagePhotos }) {
   const h = t.home;
   return (
-    <section className="hero-bg overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-[clamp(24px,5svh,80px)]">
+    <section className="hero-bg overflow-x-clip pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-[clamp(24px,5svh,80px)]">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div className="relative z-10 animate-float-in">

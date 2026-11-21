@@ -89,7 +89,8 @@ export function Select({
   // Fokus u listu / pretragu kad se otvori
   useEffect(() => {
     if (!open) return;
-    (searchable ? inputRef.current : listRef.current)?.focus();
+    // preventScroll: fokus ne smije pomjeriti stranicu
+    (searchable ? inputRef.current : listRef.current)?.focus({ preventScroll: true });
   }, [open, searchable]);
 
   // Zatvori na klik izvan
@@ -102,10 +103,16 @@ export function Select({
     return () => document.removeEventListener("pointerdown", onDown);
   }, [open]);
 
-  // Aktivna opcija uvijek vidljiva
+  // Aktivna opcija uvijek vidljiva. Skroluje se SAMO lista (scrollIntoView bi pomjerio i cijelu stranicu).
   useEffect(() => {
     if (!open) return;
-    listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });
+    const list = listRef.current;
+    const item = list?.querySelector<HTMLElement>(`[data-index="${active}"]`);
+    if (!list || !item) return;
+    const top = item.offsetTop - list.offsetTop;
+    const bottom = top + item.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }, [active, open]);
 
   function onButtonKey(e: KeyboardEvent) {
