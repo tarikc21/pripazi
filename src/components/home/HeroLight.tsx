@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { BadgeCheck, Check, Star } from "lucide-react";
-import type { Category, City } from "@/lib/types";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Check, Search, Star } from "lucide-react";
 import { t } from "@/i18n";
 import { Container } from "@/components/ui/Layout";
 import { Avatar } from "@/components/ui/Avatar";
-import { SearchBar } from "@/components/home/SearchBar";
+import { ButtonLink } from "@/components/ui/Button";
 
 export interface CollagePhotos {
   house: string;
@@ -14,10 +14,10 @@ export interface CollagePhotos {
 }
 
 /**
- * Svijetli hero: lijevo poruka i pretraga (glavna radnja), desno kolaž
+ * Svijetli hero: lijevo poruka i dvije glavne radnje (tražim / nudim), desno kolaž
  * s tri prave situacije i malim karticama koje pokazuju povjerenje.
  */
-export function HeroLight({ categories, cities, photos }: { categories: Category[]; cities: City[]; photos: CollagePhotos }) {
+export function HeroLight({ photos }: { photos: CollagePhotos }) {
   const h = t.home;
   return (
     <section className="hero-bg overflow-x-clip pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-[clamp(24px,5svh,80px)]">
@@ -34,11 +34,23 @@ export function HeroLight({ categories, cities, photos }: { categories: Category
             </h1>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted sm:text-xl">{h.subtitle}</p>
 
-            <div className="mt-6 lg:mt-[clamp(20px,3.5svh,32px)]">
-              <SearchBar categories={categories} cities={cities} />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/nudim" size="lg" icon={<Search className="size-4" />}>
+                {h.findHelp}
+              </ButtonLink>
+              <ButtonLink href="/oglas/novi?tip=nudim" variant="secondary" size="lg">
+                {h.offerService}
+              </ButtonLink>
             </div>
+            <Link
+              href="/oglas/novi?tip=trazim"
+              className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            >
+              {h.postRequest}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
 
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
               {h.facts.map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <Check className="size-4 text-primary" aria-hidden />

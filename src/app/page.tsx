@@ -12,7 +12,6 @@ import { Section, SectionHeader } from "@/components/ui/Layout";
 import { ProviderCard } from "@/components/listings/ProviderCard";
 import { SeekingCard } from "@/components/listings/SeekingCard";
 import { HeroLight } from "@/components/home/HeroLight";
-import { TwoSides } from "@/components/home/TwoSides";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ListingTabs } from "@/components/home/ListingTabs";
@@ -53,8 +52,6 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <HeroLight
-        categories={categories}
-        cities={cities}
         photos={{
           house: img(photos.house1, 1000),
           elder: img(photos.elder1, 700),
@@ -62,13 +59,6 @@ export default async function HomePage() {
           avatar: img("1494790108377-be9c29b29330", 80, 80),
         }}
       />
-
-      {/* Dva ulaza */}
-      <section aria-label={`${h.sides.seek.title} / ${h.sides.offer.title}`} className="bg-bg pb-16 sm:pb-24">
-        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-          <TwoSides />
-        </div>
-      </section>
 
       {/* Kategorije */}
       <Section tone="soft" labelledBy="kategorije">

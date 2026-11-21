@@ -77,6 +77,9 @@ export const bs = {
     titleEnd: "dok si daleko.",
     subtitle:
       "Kuća, roditelji, ljubimac. Nađi provjerenu osobu u svom gradu u BiH i dogovori se direktno, bez provizije.",
+    findHelp: "Pronađi pomoć",
+    offerService: "Ponudi uslugu",
+    postRequest: "Ne nađeš nikoga? Objavi šta ti treba",
     facts: ["Objava je besplatna", "Bez provizije", "Kontakt preko poruka"],
     collage: {
       verified: "Provjeren identitet",
@@ -85,20 +88,6 @@ export const bs = {
       houseAlt: "Kuća s dvorištem",
       elderAlt: "Stariji par u šetnji",
       dogAlt: "Psi u šetnji",
-    },
-    sides: {
-      seek: {
-        title: "Trebam pomoć",
-        text: "Napiši šta ti treba i gdje. Ljudi iz tog grada ti se jave porukom.",
-        cta: "Objavi šta tražiš",
-        browse: "Pogledaj ko nudi",
-      },
-      offer: {
-        title: "Nudim pomoć",
-        text: "Imaš vremena i volje? Napravi profil, potvrdi identitet i skupljaj recenzije.",
-        cta: "Ponudi uslugu",
-        browse: "Pogledaj ko traži",
-      },
     },
     categories: {
       title: "Čime ti možemo pomoći",
