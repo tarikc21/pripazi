@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed:generate": "node scripts/generate-seed.cjs"
+    "seed:generate": "node scripts/generate-seed.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.77.0",

@@ -1,6 +1,6 @@
 // Generiše supabase/seed.sql iz src/lib/data/*.ts (pokrenuti: npm run seed:generate)
-const ts = require(process.cwd() + "/node_modules/typescript");
-const fs = require("fs");
+import ts from "typescript";
+import fs from "node:fs";
 const load = (f) => { const m = { exports: {} }; const js = ts.transpileModule(fs.readFileSync(f, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText; new Function("module", "exports", "require", js)(m, m.exports, () => ({})); return m.exports; };
 const { categories } = load("src/lib/data/categories.ts");
 const { cities } = load("src/lib/data/cities.ts");
