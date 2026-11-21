@@ -1,18 +1,16 @@
 import { BadgeCheck, Lock, MessageSquareQuote } from "lucide-react";
 import type { Profile } from "@/lib/types";
-import type { TrustFactorKey } from "@/lib/trust";
-import { trustLevel } from "@/lib/trust";
 import { t } from "@/i18n";
-import { cn } from "@/lib/cn";
 import { Avatar } from "@/components/ui/Avatar";
 import { Rating, VerifiedBadge } from "@/components/ui/Badges";
+import { FactorList, ScoreRing, type TrustFactors } from "@/components/ui/TrustMeter";
 
 const pointIcons = [BadgeCheck, MessageSquareQuote, Lock];
 
 interface Props {
   profile: Profile;
   cityName: string;
-  factors: { key: TrustFactorKey; points: number; max: number }[];
+  factors: TrustFactors;
   total: number;
 }
 
@@ -50,42 +48,13 @@ export function TrustSection({ profile, cityName, factors, total }: Props) {
   );
 }
 
-function ScoreRing({ value }: { value: number }) {
-  const r = 52;
-  const c = 2 * Math.PI * r;
-  return (
-    <svg viewBox="0 0 120 120" className="size-28 -rotate-90 sm:size-32" aria-hidden>
-      <circle cx="60" cy="60" r={r} fill="none" strokeWidth="10" className="stroke-bg-soft" />
-      <circle
-        cx="60"
-        cy="60"
-        r={r}
-        fill="none"
-        strokeWidth="10"
-        strokeLinecap="round"
-        strokeDasharray={c}
-        strokeDashoffset={c * (1 - value / 100)}
-        className="stroke-primary"
-      />
-    </svg>
-  );
-}
-
 function TrustCard({ profile, cityName, factors, total }: Props) {
   const tr = t.home.trust;
   return (
     <figure className="rounded-[28px] border border-border bg-surface p-6 shadow-float sm:p-8">
       <figcaption className="text-xs font-semibold text-muted">{tr.cardTitle}</figcaption>
       <div className="mt-4 flex items-center gap-5">
-        <div className="relative shrink-0">
-          <ScoreRing value={total} />
-          <span className="absolute inset-0 grid place-items-center">
-            <span className="text-center">
-              <span className="block text-3xl font-extrabold tabular-nums sm:text-4xl">{total}</span>
-              <span className="block text-[11px] font-semibold text-primary">{t.trust.levels[trustLevel(total)]}</span>
-            </span>
-          </span>
-        </div>
+        <ScoreRing value={total} />
         <div className="min-w-0 space-y-2">
           <div className="flex items-center gap-2">
             <Avatar name={profile.fullName} src={profile.avatarUrl} size={36} />
@@ -99,19 +68,7 @@ function TrustCard({ profile, cityName, factors, total }: Props) {
         </div>
       </div>
 
-      <ul className="mt-6 space-y-3 border-t border-border pt-5">
-        {factors.map((f) => (
-          <li key={f.key} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 text-sm">
-            <span className={cn(f.points === 0 && "text-muted")}>{tr.factors[f.key]}</span>
-            <span className="tabular-nums text-muted">
-              <span className="font-semibold text-text">{f.points}</span> {tr.of(f.max)}
-            </span>
-            <span className="col-span-2 h-1.5 overflow-hidden rounded-full bg-bg-soft" aria-hidden>
-              <span className="block h-full rounded-full bg-primary" style={{ width: `${(f.points / f.max) * 100}%` }} />
-            </span>
-          </li>
-        ))}
-      </ul>
+      <FactorList factors={factors} className="mt-6 border-t border-border pt-5" />
     </figure>
   );
 }

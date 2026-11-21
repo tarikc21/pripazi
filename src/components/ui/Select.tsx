@@ -12,7 +12,11 @@ export interface SelectOption {
 
 interface Props {
   /** Ime polja u formi (šalje se preko skrivenog inputa) */
-  name: string;
+  name?: string;
+  /** Kontrolisana vrijednost (npr. iz URL-a) */
+  value?: string;
+  /** Poziva se kad korisnik izabere opciju */
+  onValueChange?: (value: string) => void;
   /** Natpis za čitače ekrana */
   label: string;
   /** Ikona lijevo u polju */
@@ -40,6 +44,8 @@ function normalize(s: string) {
 /** Padajući izbornik u stilu stranice (listbox), radi mišem, dodirom i tastaturom. */
 export function Select({
   name,
+  value: controlled,
+  onValueChange,
   label,
   icon,
   allLabel,
@@ -57,7 +63,8 @@ export function Select({
   const listRef = useRef<HTMLUListElement>(null);
 
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState(defaultValue);
+  const [inner, setInner] = useState(defaultValue);
+  const value = controlled ?? inner;
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
@@ -82,7 +89,8 @@ export function Select({
   }
 
   function choose(o: SelectOption) {
-    setValue(o.value);
+    setInner(o.value);
+    onValueChange?.(o.value);
     close(true);
   }
 
@@ -163,7 +171,7 @@ export function Select({
 
   return (
     <div ref={rootRef} className={cn("relative flex-1", className)}>
-      <input type="hidden" name={name} value={value} />
+      {name && <input type="hidden" name={name} value={value} />}
       <button
         ref={buttonRef}
         type="button"

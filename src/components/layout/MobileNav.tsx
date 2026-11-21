@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { House, MessageCircle, Plus, Search, UserRound } from "lucide-react";
 import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
@@ -15,8 +12,7 @@ const items = [
 ];
 
 /** Donja navigacija na mobitelu (PLAN.md 3.5) */
-export function MobileNav() {
-  const pathname = usePathname();
+export function MobileNav({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label={t.nav.mainMenu}
@@ -24,7 +20,7 @@ export function MobileNav() {
     >
       <ul className="grid h-[68px] grid-cols-5">
         {items.map(({ href, label, Icon, primary }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          const active = !!pathname && (href === "/" ? pathname === "/" : pathname.startsWith(href));
           return (
             <li key={href}>
               <Link

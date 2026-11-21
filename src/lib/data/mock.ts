@@ -1,4 +1,4 @@
-import type { Listing, Profile } from "@/lib/types";
+import type { Listing, Profile, Review } from "@/lib/types";
 
 /**
  * Primjer podaci (seed) da stranica ne izgleda prazno dok nema pravih korisnika.
@@ -429,3 +429,22 @@ export const listings: Listing[] = seeds.map((s) => ({
   status: "aktivan",
   isExample: true,
 }));
+
+/** Primjer recenzije (izmišljene). U bazi: tabela `reviews`. */
+export const reviews: Review[] = [
+  { id: 1, revieweeId: "p-amra", reviewerName: "Alma R.", reviewerCountry: "DE", rating: 5, categorySlug: "cuvanje-kuce", createdAt: "2026-10-28T10:00:00Z", text: "Amra je cijelu zimu obilazila našu kuću i poslije svakog obilaska poslala slike. Kad je pukla cijev, odmah je zvala majstora. Mirni smo.", replyText: "Hvala Alma, bilo mi je drago. Vidimo se na proljeće!", isExample: true },
+  { id: 2, revieweeId: "p-amra", reviewerName: "Senad K.", reviewerCountry: "AT", rating: 5, categorySlug: "cuvanje-kuce", createdAt: "2026-09-14T10:00:00Z", text: "Pokosila travu i očistila kuću pred naš dolazak. Sve je bilo spremno, čak je i grijanje upalila dan ranije.", replyText: null, isExample: true },
+  { id: 3, revieweeId: "p-amra", reviewerName: "Lejla M.", reviewerCountry: "SE", rating: 4, categorySlug: "cuvanje-kuce", createdAt: "2026-07-02T10:00:00Z", text: "Pouzdana i ljubazna. Jednom je obilazak kasnio dan, ali se javila unaprijed.", replyText: null, isExample: true },
+  { id: 4, revieweeId: "p-edin", reviewerName: "Adnan K.", reviewerCountry: "DE", rating: 5, categorySlug: "cuvanje-kuce", createdAt: "2026-10-10T10:00:00Z", text: "Dvorište izgleda bolje nego kad smo mi tu. Brzo, čisto i po dogovorenoj cijeni.", replyText: null, isExample: true },
+  { id: 5, revieweeId: "p-edin", reviewerName: "Mirza H.", reviewerCountry: "CH", rating: 5, categorySlug: "ostalo", createdAt: "2026-08-22T10:00:00Z", text: "Popravio oluke i zamijenio bravu na kapiji. Poslao slike prije i poslije.", replyText: "Hvala Mirza, javite se opet.", isExample: true },
+  { id: 6, revieweeId: "p-edin", reviewerName: "Sanela B.", reviewerCountry: "US", rating: 4, categorySlug: "cuvanje-kuce", createdAt: "2026-06-30T10:00:00Z", text: "Dobar posao, samo je trebalo malo čekati na termin u sezoni.", replyText: null, isExample: true },
+  { id: 7, revieweeId: "p-selma", reviewerName: "Nermin T.", reviewerCountry: "AT", rating: 5, categorySlug: "briga-o-roditeljima", createdAt: "2026-11-08T10:00:00Z", text: "Selma vodi mamu na preglede i javi mi se nakon svakog. Mama je jedva čeka da dođe na kafu.", replyText: null, isExample: true },
+  { id: 8, revieweeId: "p-selma", reviewerName: "Dino S.", reviewerCountry: "DE", rating: 5, categorySlug: "briga-o-roditeljima", createdAt: "2026-09-19T10:00:00Z", text: "Strpljiva, tačna i jako draga osoba. Toplo preporučujem.", replyText: "Hvala puno, vaš tata je divan čovjek.", isExample: true },
+  { id: 9, revieweeId: "p-dzenan", reviewerName: "Lejla P.", reviewerCountry: "US", rating: 5, categorySlug: "ljubimci", createdAt: "2026-10-03T10:00:00Z", text: "Naš pas ga obožava. Svaki dan poruka i slika iz šetnje.", replyText: null, isExample: true },
+  { id: 10, revieweeId: "p-dzenan", reviewerName: "Kenan A.", reviewerCountry: "NL", rating: 4, categorySlug: "ljubimci", createdAt: "2026-08-11T10:00:00Z", text: "Sve u redu, pas je bio zadovoljan. Jednom smo se malo razminuli oko termina.", replyText: "Izvinjavam se zbog toga, sad koristim kalendar.", isExample: true },
+  { id: 11, revieweeId: "p-mirela", reviewerName: "Amela Đ.", reviewerCountry: "DE", rating: 5, categorySlug: "briga-o-roditeljima", createdAt: "2026-10-21T10:00:00Z", text: "Mirela obilazi moju mamu dvaput sedmično. Kao da je neko iz porodice.", replyText: null, isExample: true },
+  { id: 12, revieweeId: "p-mirela", reviewerName: "Haris V.", reviewerCountry: "AT", rating: 4, categorySlug: "briga-o-roditeljima", createdAt: "2026-07-15T10:00:00Z", text: "Pouzdana, uvijek donese lijekove na vrijeme.", replyText: null, isExample: true },
+  { id: 13, revieweeId: "p-haris", reviewerName: "Emina S.", reviewerCountry: "CH", rating: 5, categorySlug: "ostalo", createdAt: "2026-10-01T10:00:00Z", text: "Dočekao nas u Zagrebu u ponoć, pomogao s koferima. Auto čisto, vožnja mirna.", replyText: null, isExample: true },
+  { id: 14, revieweeId: "p-haris", reviewerName: "Tarik M.", reviewerCountry: "DE", rating: 5, categorySlug: "ostalo", createdAt: "2026-08-05T10:00:00Z", text: "Tačan i ljubazan, cijena kako smo se dogovorili.", replyText: null, isExample: true },
+  { id: 15, revieweeId: "s-nermin", reviewerName: "Selma K.", reviewerCountry: "BA", rating: 5, categorySlug: "briga-o-roditeljima", createdAt: "2026-11-09T10:00:00Z", text: "Korektan dogovor, uvijek dostupan za pitanja i plaća na vrijeme.", replyText: null, isExample: true },
+];

@@ -80,4 +80,42 @@ export interface ProviderSummary {
   currency: Currency;
   coverImage: string;
   listingSlug: string | null;
+  /** Naslov oglasa (kad kartica predstavlja jedan oglas) */
+  title?: string;
+}
+
+export interface Review {
+  id: number;
+  revieweeId: string;
+  reviewerName: string;
+  /** ISO kod države recenzenta */
+  reviewerCountry: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  text: string;
+  categorySlug: string;
+  createdAt: string;
+  replyText: string | null;
+  isExample: boolean;
+}
+
+export type OfferSort = "pouzdani" | "ocjena" | "novi";
+
+export interface OfferFilters {
+  kategorija?: string;
+  grad?: string;
+  provjereni?: boolean;
+  minOcjena?: number;
+  sort?: OfferSort;
+}
+
+export interface SeekFilters {
+  kategorija?: string;
+  grad?: string;
+  ucestalost?: Frequency;
+}
+
+/** Oglas „Nudim" spreman za karticu: oglas + autor + Trust Score */
+export interface OfferCard {
+  listing: ListingWithAuthor;
+  trustScore: number;
 }

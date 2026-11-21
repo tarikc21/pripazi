@@ -31,3 +31,17 @@ export function initials(name: string): string {
     .slice(0, 2)
     .toUpperCase();
 }
+
+const MONTHS = ["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"];
+
+/** „novembar 2026" (bez zavisnosti od jezika browsera) */
+export function formatMonthYear(iso: string): string {
+  const d = new Date(iso);
+  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/** „21. 11. 2026." */
+export function formatDate(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}.`;
+}

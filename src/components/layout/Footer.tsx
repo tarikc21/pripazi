@@ -28,7 +28,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2 text-sm text-on-dark-muted">
               {categories.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/nudim?kategorija=${c.slug}`} className="hover:text-on-dark">
+                  <Link href={`/${c.slug}`} className="hover:text-on-dark">
                     {c.name}
                   </Link>
                 </li>

@@ -14,28 +14,6 @@ function monthsSince(iso: string, now: Date): number {
   return (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
 }
 
-/**
- * Trust Score 0–100 (PLAN.md 7.3). Ista formula će biti SQL funkcija u Fazi 2.
- * `now` se prosljeđuje izvana da rezultat bude deterministički.
- */
-export function trustScore(p: Profile, now: Date): number {
-  let score = 0;
-  if (p.idVerified) score += 30;
-  if (p.phoneVerified) score += 10;
-  if (p.emailVerified) score += 5;
-
-  if (p.ratingCount > 0) {
-    const b = bayesianRating(p.ratingAvg, p.ratingCount);
-    score += ((b - 1) / 4) * 35;
-  }
-  score += Math.min(p.ratingCount / 5, 1) * 10;
-  score += Math.min(Math.max(monthsSince(p.createdAt, now), 0) / 6, 1) * 5;
-  if (p.avatarUrl && p.bio.trim().length > 0) score += 5;
-  score -= p.confirmedReports * 10;
-
-  return Math.max(0, Math.min(100, Math.round(score)));
-}
-
 export type TrustFactorKey = "id" | "phone" | "email" | "rating" | "count" | "age" | "profile";
 
 /** Razlaganje Trust Score-a po faktorima (za objašnjenje na profilu i početnoj). */
@@ -50,6 +28,15 @@ export function trustBreakdown(p: Profile, now: Date): { key: TrustFactorKey; po
     { key: "age", points: Math.round(Math.min(Math.max(monthsSince(p.createdAt, now), 0) / 6, 1) * 5), max: 5 },
     { key: "profile", points: p.avatarUrl && p.bio.trim().length > 0 ? 5 : 0, max: 5 },
   ];
+}
+
+/**
+ * Trust Score 0–100 (PLAN.md 7.3): zbir faktora minus 10 po potvrđenoj prijavi.
+ * Ista formula će biti SQL funkcija u Fazi 2. `now` se prosljeđuje izvana da rezultat bude deterministički.
+ */
+export function trustScore(p: Profile, now: Date): number {
+  const sum = trustBreakdown(p, now).reduce((s, f) => s + f.points, 0) - p.confirmedReports * 10;
+  return Math.max(0, Math.min(100, sum));
 }
 
 export type TrustLevel = "novi" | "pouzdan" | "vrloPouzdan";

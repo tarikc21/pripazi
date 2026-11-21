@@ -8,7 +8,8 @@ import { Avatar } from "@/components/ui/Avatar";
 
 /** Kartica pružaoca usluge (lista „Nudim", PLAN.md 5.3) */
 export function ProviderCard({ provider }: { provider: ProviderSummary }) {
-  const { profile, cityName, categories, priceFrom, currency, coverImage, trustScore } = provider;
+  const { profile, cityName, categories, priceFrom, currency, coverImage, trustScore, listingSlug, title } = provider;
+  const href = listingSlug ? `/oglas/${listingSlug}` : `/profil/${profile.id}`;
   return (
     <article className="group relative flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card transition-shadow hover:shadow-float">
       <div className="relative aspect-[4/3] overflow-hidden bg-bg-soft">
@@ -26,7 +27,7 @@ export function ProviderCard({ provider }: { provider: ProviderSummary }) {
           <Avatar name={profile.fullName} src={profile.avatarUrl} size={40} />
           <div className="min-w-0">
             <h3 className="truncate text-base">
-              <Link href={`/profil/${profile.id}`} className="after:absolute after:inset-0">
+              <Link href={href} className="after:absolute after:inset-0">
                 {profile.fullName}
               </Link>
             </h3>
@@ -36,7 +37,11 @@ export function ProviderCard({ provider }: { provider: ProviderSummary }) {
             </p>
           </div>
         </div>
-        <p className="text-sm text-muted">{categories.map((c) => c.name).join(" · ")}</p>
+        {title ? (
+          <p className="line-clamp-2 text-sm leading-snug font-medium text-text">{title}</p>
+        ) : (
+          <p className="text-sm text-muted">{categories.map((c) => c.name).join(" · ")}</p>
+        )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
           <Rating value={profile.ratingAvg} count={profile.ratingCount} />
           {profile.idVerified && <VerifiedBadge />}

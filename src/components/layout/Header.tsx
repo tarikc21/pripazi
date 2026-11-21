@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Plus } from "lucide-react";
 import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
@@ -14,15 +11,15 @@ const links = [
   { href: "/#kako-radi", label: t.nav.howItWorks },
 ];
 
-function isActive(href: string, pathname: string) {
+function isActive(href: string, pathname: string | null) {
+  if (!pathname) return false;
   if (href === "/") return pathname === "/";
   if (href.startsWith("/#")) return false;
   return pathname.startsWith(href);
 }
 
-export function Header() {
-  const pathname = usePathname();
-
+/** Glavni meni. `pathname` je null dok adresa nije poznata (statički dio stranice), tada nijedan link nije označen. */
+export function Header({ pathname }: { pathname: string | null }) {
   return (
     <header className="sticky inset-x-0 top-0 z-40 border-b border-border bg-surface/95 text-text backdrop-blur-sm">
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-6 px-4 sm:h-20 sm:px-6">

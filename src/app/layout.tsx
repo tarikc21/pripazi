@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import { t } from "@/i18n";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { LiveHeader, LiveMobileNav } from "@/components/layout/LiveNav";
 import { siteUrl } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -37,10 +39,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="bs" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col pb-[68px] md:pb-0">
-        <Header />
+        <Suspense fallback={<Header pathname={null} />}>
+          <LiveHeader />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
-        <MobileNav />
+        <Suspense fallback={<MobileNav pathname={null} />}>
+          <LiveMobileNav />
+        </Suspense>
       </body>
     </html>
   );
