@@ -6,7 +6,7 @@ import type { Category, City, ListingType, ListingWithAuthor, Profile, ProviderS
 import { categories } from "./categories";
 import { cities, cityName } from "./cities";
 import { img, listings, photos, profiles } from "./mock";
-import { trustScore } from "@/lib/trust";
+import { trustBreakdown, trustScore } from "@/lib/trust";
 
 /** Referentni datum za mock podatke (Trust Score, starost računa). */
 const MOCK_NOW = new Date("2026-11-21T12:00:00Z");
@@ -65,6 +65,13 @@ export async function getTopProviders(limit = 4): Promise<ProviderSummary[]> {
     })
     .sort((a, b) => b.trustScore - a.trustScore)
     .slice(0, limit);
+}
+
+/** Profil s razlaganjem Trust Score-a (primjer na početnoj). */
+export async function getTrustExample(profileId = "p-amra") {
+  const profile = profiles.find((p) => p.id === profileId)!;
+  const factors = trustBreakdown(profile, MOCK_NOW);
+  return { profile, cityName: cityName(profile.city), factors, total: factors.reduce((s, f) => s + f.points, 0) };
 }
 
 /** Primjeri za lebdeću karticu u heru. */

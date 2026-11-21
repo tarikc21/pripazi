@@ -36,6 +36,22 @@ export function trustScore(p: Profile, now: Date): number {
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
+export type TrustFactorKey = "id" | "phone" | "email" | "rating" | "count" | "age" | "profile";
+
+/** Razlaganje Trust Score-a po faktorima (za objašnjenje na profilu i početnoj). */
+export function trustBreakdown(p: Profile, now: Date): { key: TrustFactorKey; points: number; max: number }[] {
+  const rating = p.ratingCount > 0 ? ((bayesianRating(p.ratingAvg, p.ratingCount) - 1) / 4) * 35 : 0;
+  return [
+    { key: "id", points: p.idVerified ? 30 : 0, max: 30 },
+    { key: "phone", points: p.phoneVerified ? 10 : 0, max: 10 },
+    { key: "email", points: p.emailVerified ? 5 : 0, max: 5 },
+    { key: "rating", points: Math.round(rating), max: 35 },
+    { key: "count", points: Math.round(Math.min(p.ratingCount / 5, 1) * 10), max: 10 },
+    { key: "age", points: Math.round(Math.min(Math.max(monthsSince(p.createdAt, now), 0) / 6, 1) * 5), max: 5 },
+    { key: "profile", points: p.avatarUrl && p.bio.trim().length > 0 ? 5 : 0, max: 5 },
+  ];
+}
+
 export type TrustLevel = "novi" | "pouzdan" | "vrloPouzdan";
 
 export function trustLevel(score: number): TrustLevel {
