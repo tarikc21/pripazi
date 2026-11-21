@@ -1,35 +1,34 @@
-import Image from "next/image";
-import { ArrowRight, Check, MessageCircle, Search, Star } from "lucide-react";
 import { t } from "@/i18n";
 import {
   getCategories,
   getCities,
-  getHeroExamples,
   getLatestListings,
   getTopProviders,
+  getTrustExample,
 } from "@/lib/data";
 import { img, photos } from "@/lib/data/mock";
 import { siteUrl } from "@/lib/site";
-import { Hero } from "@/components/home/Hero";
-import { SearchBar } from "@/components/home/SearchBar";
-import { ButtonLink } from "@/components/ui/Button";
-import { Container, Section, SectionHeader } from "@/components/ui/Layout";
-import { CategoryCard } from "@/components/listings/CategoryCard";
+import { Section, SectionHeader } from "@/components/ui/Layout";
 import { ProviderCard } from "@/components/listings/ProviderCard";
 import { SeekingCard } from "@/components/listings/SeekingCard";
-
-const stepIcons = [Search, MessageCircle, Star];
+import { HeroLight } from "@/components/home/HeroLight";
+import { TwoSides } from "@/components/home/TwoSides";
+import { CategoryTiles } from "@/components/home/CategoryTiles";
+import { TrustSection } from "@/components/home/TrustSection";
+import { ListingTabs } from "@/components/home/ListingTabs";
+import { CityLinks, Faq, FinalCta } from "@/components/home/Extras";
 
 export default async function HomePage() {
-  const [categories, cities, latest, providers, heroExamples] = await Promise.all([
+  const [categories, cities, seeking, providers, trust] = await Promise.all([
     getCategories(),
     getCities(),
     getLatestListings({ type: "trazim", limit: 3 }),
     getTopProviders(4),
-    getHeroExamples(),
+    getTrustExample(),
   ]);
+  const h = t.home;
 
-  const jsonLd = {
+  const siteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: t.meta.siteName,
@@ -38,138 +37,133 @@ export default async function HomePage() {
     description: t.meta.description,
   };
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: h.faq.items.map((i) => ({
+      "@type": "Question",
+      name: i.q,
+      acceptedAnswer: { "@type": "Answer", text: i.a },
+    })),
+  };
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-      <Hero image={img(photos.heroHouse, 2000)} examples={heroExamples} />
+      <HeroLight
+        categories={categories}
+        cities={cities}
+        photos={{
+          house: img(photos.house1, 1000),
+          elder: img(photos.elder1, 700),
+          dog: img(photos.dog3, 500),
+          avatar: img("1494790108377-be9c29b29330", 80, 80),
+        }}
+      />
 
-      {/* Pretraga */}
-      {/* Pretraga u prelazu: tamnozelena iz hera postepeno prelazi u svijetlozelenu */}
-      <div className="bg-[image:var(--hero-fade)] pt-12 pb-4 sm:pt-20 sm:pb-6">
-        <Container>
-          <SearchBar categories={categories} cities={cities} />
-        </Container>
-      </div>
+      {/* Dva ulaza */}
+      <section aria-label={`${h.sides.seek.title} / ${h.sides.offer.title}`} className="bg-bg pb-16 sm:pb-24">
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
+          <TwoSides />
+        </div>
+      </section>
 
       {/* Kategorije */}
-      <Section tone="soft" labelledBy="kategorije" className="pt-14 sm:pt-20">
-        <SectionHeader id="kategorije" title={t.categories.title} subtitle={t.categories.subtitle} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <CategoryCard category={c} />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* Dijaspora */}
-      <Section labelledBy="dijaspora">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface shadow-card">
-            <Image
-              src={img(photos.elder1, 1200)}
-              alt="Stariji par u šetnji kroz vrt"
-              fill
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-primary">{t.diaspora.eyebrow}</p>
-            <h2 id="dijaspora" className="mt-2 text-2xl leading-tight sm:text-4xl">
-              {t.diaspora.title}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{t.diaspora.text}</p>
-            <ul className="mt-6 space-y-3">
-              {t.diaspora.points.map((p) => (
-                <li key={p} className="flex items-start gap-3">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
-                    <Check className="size-3.5" aria-hidden />
-                  </span>
-                  <span className="text-text">{p}</span>
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/nudim" className="mt-8" icon={<ArrowRight className="size-4" />}>
-              {t.diaspora.cta}
-            </ButtonLink>
-          </div>
-        </div>
-      </Section>
-
-      {/* Najbolje ocijenjeni */}
-      <Section tone="soft" labelledBy="najbolji">
-        <SectionHeader
-          id="najbolji"
-          title={t.topProviders.title}
-          subtitle={t.topProviders.subtitle}
-          action={
-            <ButtonLink href="/nudim" variant="secondary">
-              {t.topProviders.all}
-            </ButtonLink>
-          }
+      <Section tone="soft" labelledBy="kategorije">
+        <SectionHeader id="kategorije" title={h.categories.title} subtitle={h.categories.subtitle} />
+        <CategoryTiles
+          categories={categories}
+          images={{
+            "cuvanje-kuce": img(photos.heroHouse, 700),
+            "briga-o-roditeljima": img(photos.elder2, 700),
+            ljubimci: img(photos.dog1, 700),
+            ostalo: img(photos.tools, 700),
+          }}
         />
-        <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-          {providers.map((p) => (
-            <li key={p.profile.id} className="flex w-[78%] shrink-0 snap-start sm:w-auto">
-              <ProviderCard provider={p} />
-            </li>
-          ))}
-        </ul>
       </Section>
 
-      {/* Najnoviji oglasi */}
-      <Section labelledBy="najnoviji">
-        <SectionHeader
-          id="najnoviji"
-          title={t.latest.title}
-          subtitle={t.latest.subtitle}
-          action={
-            <ButtonLink href="/trazim" variant="secondary">
-              {t.latest.all}
-            </ButtonLink>
-          }
+      {/* Povjerenje */}
+      <Section labelledBy="povjerenje">
+        <TrustSection {...trust} />
+      </Section>
+
+      {/* Oglasi */}
+      <Section tone="soft">
+        <ListingTabs
+          title={h.listings.title}
+          tabs={[
+            {
+              id: "nude",
+              label: h.listings.tabOffer,
+              href: "/nudim",
+              hrefLabel: h.listings.allOffer,
+              content: (
+                <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+                  {providers.map((p) => (
+                    <li key={p.profile.id} className="flex w-[78%] shrink-0 snap-start sm:w-auto">
+                      <ProviderCard provider={p} />
+                    </li>
+                  ))}
+                </ul>
+              ),
+            },
+            {
+              id: "traze",
+              label: h.listings.tabSeek,
+              href: "/trazim",
+              hrefLabel: h.listings.allSeek,
+              content: (
+                <ul className="grid gap-5 md:grid-cols-3">
+                  {seeking.map((l) => (
+                    <li key={l.id} className="flex">
+                      <SeekingCard listing={l} />
+                    </li>
+                  ))}
+                </ul>
+              ),
+            },
+          ]}
         />
-        <ul className="grid gap-5 md:grid-cols-3">
-          {latest.map((l) => (
-            <li key={l.id} className="flex">
-              <SeekingCard listing={l} />
-            </li>
-          ))}
-        </ul>
       </Section>
 
       {/* Kako radi */}
-      <Section tone="soft" id="kako-radi" labelledBy="kako-radi-naslov" className="scroll-mt-20">
+      <Section id="kako-radi" labelledBy="kako-radi-naslov" className="scroll-mt-20">
         <SectionHeader id="kako-radi-naslov" title={t.howItWorks.title} subtitle={t.howItWorks.subtitle} />
-        <ol className="grid gap-5 md:grid-cols-3">
-          {t.howItWorks.steps.map((step, i) => {
-            const Icon = stepIcons[i];
-            return (
-              <li key={step.title} className="rounded-card border border-border bg-surface p-6 shadow-card">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-full bg-bg-soft text-primary">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <span className="text-4xl font-extrabold tracking-tight text-border tabular-nums">{i + 1}</span>
-                </div>
-                <h3 className="mt-5 text-lg">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-              </li>
-            );
-          })}
+        <ol className="grid gap-8 md:grid-cols-3 md:gap-6">
+          {t.howItWorks.steps.map((step, i) => (
+            <li key={step.title} className="relative border-t-2 border-primary pt-6">
+              <span className="text-sm font-bold text-primary tabular-nums">0{i + 1}</span>
+              <h3 className="mt-2 text-xl">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{step.text}</p>
+            </li>
+          ))}
         </ol>
-        <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-          <ButtonLink href="/oglas/novi" size="lg">
-            {t.nav.postListing}
-          </ButtonLink>
-          <ButtonLink href="/savjeti-za-sigurnost" variant="secondary" size="lg">
-            {t.footer.safety}
-          </ButtonLink>
+      </Section>
+
+      {/* Gradovi */}
+      <Section tone="soft" labelledBy="gradovi">
+        <SectionHeader id="gradovi" title={h.cities.title} subtitle={h.cities.subtitle} />
+        <CityLinks cities={cities} />
+      </Section>
+
+      {/* FAQ */}
+      <Section labelledBy="faq">
+        <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 id="faq" className="text-3xl sm:text-4xl">
+            {h.faq.title}
+          </h2>
+          <Faq />
         </div>
       </Section>
+
+      {/* Završni poziv */}
+      <section className="bg-bg px-4 pb-16 sm:px-6 sm:pb-24">
+        <div className="mx-auto max-w-[1200px]">
+          <FinalCta />
+        </div>
+      </section>
     </>
   );
 }

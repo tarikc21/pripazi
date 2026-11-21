@@ -105,6 +105,23 @@ h4 {
   outline-offset: 2px;
 }
 
+/* Pozadina hera: svijetlozelena prelazi u toplu bijelu, s tačkicama koje se gube prema dnu */
+.hero-bg {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(to bottom, var(--bg-soft) 0%, var(--bg) 92%);
+}
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--primary) 22%, transparent) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 75%);
+}
+
 /* Veliki natpis „pripazi" */
 .wordmark {
   font-weight: 800;

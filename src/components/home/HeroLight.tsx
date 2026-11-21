@@ -18,9 +18,9 @@ export interface CollagePhotos {
  * s tri prave situacije i malim karticama koje pokazuju povjerenje.
  */
 export function HeroLight({ categories, cities, photos }: { categories: Category[]; cities: City[]; photos: CollagePhotos }) {
-  const h = t.home2;
+  const h = t.home;
   return (
-    <section className="relative overflow-hidden bg-bg pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-[clamp(24px,5svh,80px)]">
+    <section className="hero-bg overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-[clamp(24px,5svh,80px)]">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div className="animate-float-in">
@@ -56,11 +56,11 @@ export function HeroLight({ categories, cities, photos }: { categories: Category
 }
 
 function Collage({ photos }: { photos: CollagePhotos }) {
-  const c = t.home2.collage;
+  const c = t.home.collage;
   return (
     <div className="relative mx-auto h-[360px] w-full max-w-[560px] animate-float-in [animation-delay:150ms] sm:h-[480px] lg:h-[clamp(420px,72svh,540px)]">
       {/* Mirna podloga iza fotografija */}
-      <div className="absolute inset-y-[6%] right-0 left-[8%] rounded-[32px] bg-bg-soft" aria-hidden />
+      <div className="absolute inset-y-[6%] right-0 left-[8%] rounded-[32px] bg-verified-bg" aria-hidden />
 
       <div className="absolute top-0 right-[4%] h-[64%] w-[72%] overflow-hidden rounded-[28px] shadow-float">
         <Image src={photos.house} alt={c.houseAlt} fill preload sizes="(min-width: 1024px) 400px, 70vw" className="object-cover" />

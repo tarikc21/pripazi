@@ -18,7 +18,7 @@ interface Props {
 
 /** Sekcija povjerenja: tri pravila + stvarno razlaganje Trust Score-a jednog profila. */
 export function TrustSection({ profile, cityName, factors, total }: Props) {
-  const tr = t.home2.trust;
+  const tr = t.home.trust;
   return (
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
@@ -72,7 +72,7 @@ function ScoreRing({ value }: { value: number }) {
 }
 
 function TrustCard({ profile, cityName, factors, total }: Props) {
-  const tr = t.home2.trust;
+  const tr = t.home.trust;
   return (
     <figure className="rounded-[28px] border border-border bg-surface p-6 shadow-float sm:p-8">
       <figcaption className="text-xs font-semibold text-muted">{tr.cardTitle}</figcaption>

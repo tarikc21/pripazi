@@ -27,7 +27,7 @@ export function CityLinks({ cities }: { cities: City[] }) {
 export function Faq() {
   return (
     <div className="divide-y divide-border rounded-[24px] border border-border bg-surface">
-      {t.home2.faq.items.map((item) => (
+      {t.home.faq.items.map((item) => (
         <details key={item.q} className="group px-5 sm:px-7">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base font-semibold [&::-webkit-details-marker]:hidden">
             {item.q}
@@ -42,7 +42,7 @@ export function Faq() {
 
 /** Završni poziv na akciju. */
 export function FinalCta() {
-  const f = t.home2.finalCta;
+  const f = t.home.finalCta;
   return (
     <div className="relative overflow-hidden rounded-[32px] bg-primary-deep px-6 py-12 text-on-dark sm:px-14 sm:py-16">
       <div className="relative z-10 max-w-xl">

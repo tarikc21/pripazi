@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 /** Dva ulaza u stranicu: ko traži i ko nudi pomoć. */
 export function TwoSides() {
-  const s = t.home2.sides;
+  const s = t.home.sides;
   const items = [
     { ...s.seek, Icon: Search, href: "/oglas/novi?tip=trazim", browseHref: "/nudim", dark: true },
     { ...s.offer, Icon: HandHeart, href: "/oglas/novi?tip=nudim", browseHref: "/trazim", dark: false },

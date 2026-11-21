@@ -32,7 +32,7 @@ export function CategoryTiles({ categories, images }: { categories: Category[]; 
             <div className="relative p-4 sm:p-5">
               <h3 className="text-base sm:text-xl">{c.name}</h3>
               <p className="mt-1 hidden text-sm leading-relaxed text-on-dark-muted sm:block">{c.description}</p>
-              <span className="sr-only">{t.home2.categories.browse}</span>
+              <span className="sr-only">{t.home.categories.browse}</span>
             </div>
           </Link>
         </li>

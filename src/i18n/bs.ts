@@ -23,14 +23,6 @@ export const bs = {
     mainMenu: "Glavni meni",
     homeLink: "Pripazi – početna",
   },
-  hero: {
-    titleLine1: "Neko ko će pripaziti",
-    titleLine2: "dok si daleko.",
-    subtitle: "Provjereni ljudi za tvoju kuću, roditelje i ljubimce u BiH.",
-    findService: "Pronađi uslugu",
-    offerService: "Ponudi uslugu",
-    exampleLabel: "Primjer oglasa",
-  },
   search: {
     category: "Kategorija",
     allCategories: "Sve kategorije",
@@ -38,31 +30,6 @@ export const bs = {
     allCities: "Svi gradovi",
     submit: "Traži",
     label: "Pretraga usluga",
-  },
-  categories: {
-    title: "Šta ti treba?",
-    subtitle: "Izaberi uslugu i pogledaj ljude iz svog grada.",
-  },
-  diaspora: {
-    eyebrow: "Za dijasporu",
-    title: "Živiš vani? Nađi provjerenu osobu u svom gradu.",
-    text: "Iz Njemačke, Austrije ili Amerike teško je stići do svega. Na Pripazi možeš naći nekoga ko će obići kuću prije zime, odvesti mamu doktoru ili nahraniti mačku, i vidjeti šta o toj osobi kažu drugi.",
-    points: [
-      "Bedž „Provjeren” znači da smo pregledali ličnu kartu",
-      "Recenzije mogu ostaviti samo ljudi koji su se stvarno dogovorili",
-      "Dogovarate se direktno, bez provizije",
-    ],
-    cta: "Pogledaj ponude",
-  },
-  latest: {
-    title: "Najnoviji oglasi",
-    subtitle: "Ljudi kojima trenutno treba pomoć.",
-    all: "Svi oglasi",
-  },
-  topProviders: {
-    title: "Najbolje ocijenjeni",
-    subtitle: "Pružaoci usluga s najviše povjerenja.",
-    all: "Svi pružaoci",
   },
   howItWorks: {
     title: "Kako radi",
@@ -101,7 +68,7 @@ export const bs = {
       po_dogovoru: "Po dogovoru",
     },
   },
-  home2: {
+  home: {
     eyebrow: "Za sve koji su daleko od kuće",
     titleStart: "Neko ko će",
     titleHighlight: "pripaziti",
@@ -132,7 +99,7 @@ export const bs = {
       },
     },
     categories: {
-      title: "Sa čim ti možemo pomoći",
+      title: "Čime ti možemo pomoći",
       subtitle: "Četiri najčešće stvari koje ljudi traže dok su vani.",
       browse: "Pogledaj",
     },

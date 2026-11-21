@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-/** Logo: znak (kućica s tačkom) + natpis „pripazi". Boja se nasljeđuje (currentColor). */
+/** Logo: znak (kućica s tačkom) + natpis „pripazi.ba". Boja se nasljeđuje (currentColor), „.ba" je u akcent boji. */
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
@@ -14,7 +14,9 @@ export function Logo({ className }: { className?: string }) {
         />
         <circle cx="16" cy="18.5" r="3.4" className="fill-accent" />
       </svg>
-      <span className="wordmark text-[1.6rem] leading-none">pripazi</span>
+      <span className="wordmark text-[1.6rem] leading-none">
+        pripazi<span className="text-accent">.ba</span>
+      </span>
     </span>
   );
 }

@@ -73,12 +73,3 @@ export async function getTrustExample(profileId = "p-amra") {
   const factors = trustBreakdown(profile, MOCK_NOW);
   return { profile, cityName: cityName(profile.city), factors, total: factors.reduce((s, f) => s + f.points, 0) };
 }
-
-/** Primjeri za lebdeću karticu u heru. */
-export async function getHeroExamples() {
-  return [
-    { image: img(photos.house3, 600, 400), category: "Čuvanje kuće", city: "Cazin", name: "Amra H.", rating: 4.9, reviews: 23 },
-    { image: img(photos.elder2, 600, 400), category: "Briga o roditeljima", city: "Mostar", name: "Mirela S.", rating: 4.7, reviews: 18 },
-    { image: img(photos.dog3, 600, 400), category: "Ljubimci", city: "Tuzla", name: "Dženan B.", rating: 4.6, reviews: 12 },
-  ];
-}
