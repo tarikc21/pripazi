@@ -30,6 +30,8 @@ export const bs = {
     allCities: "Svi gradovi",
     submit: "Traži",
     label: "Pretraga usluga",
+    findCity: "Upiši grad…",
+    noResults: "Nema tog grada u listi",
   },
   howItWorks: {
     title: "Kako radi",
@@ -174,6 +176,11 @@ export const bs = {
       text: "Besplatno je. Ljudi iz tvog grada će ti se javiti porukom.",
       primary: "Objavi oglas",
       secondary: "Pogledaj ponude",
+      steps: [
+        { title: "Izaberi šta ti treba", text: "Kuća, roditelji, ljubimac ili nešto drugo" },
+        { title: "Opiši posao i grad", text: "Koliko često i okvirna cijena" },
+        { title: "Objavi i čekaj poruke", text: "Ljudi iz tog grada ti se jave" },
+      ],
     },
   },
   trust: {

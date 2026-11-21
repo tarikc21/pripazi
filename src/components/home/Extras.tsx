@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Plus } from "lucide-react";
+import { LayoutGrid, MapPin, MessageCircle, PencilLine, Plus } from "lucide-react";
 import type { City } from "@/lib/types";
 import { t } from "@/i18n";
 import { ButtonLink } from "@/components/ui/Button";
@@ -40,14 +40,15 @@ export function Faq() {
   );
 }
 
-/** Završni poziv na akciju. */
+/** Završni poziv na akciju: poruka lijevo, tri brza koraka desno. */
 export function FinalCta() {
   const f = t.home.finalCta;
+  const icons = [LayoutGrid, PencilLine, MessageCircle];
   return (
-    <div className="relative overflow-hidden rounded-[32px] bg-primary-deep px-6 py-12 text-on-dark sm:px-14 sm:py-16">
-      <div className="relative z-10 max-w-xl">
+    <div className="grid items-center gap-10 rounded-[32px] bg-primary-deep px-6 py-12 text-on-dark sm:px-12 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:px-14">
+      <div>
         <h2 className="text-3xl leading-tight sm:text-5xl">{f.title}</h2>
-        <p className="mt-4 text-lg text-on-dark-muted">{f.text}</p>
+        <p className="mt-4 max-w-md text-lg text-on-dark-muted">{f.text}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/oglas/novi" variant="light" size="lg" icon={<Plus className="size-4" />}>
             {f.primary}
@@ -57,12 +58,25 @@ export function FinalCta() {
           </ButtonLink>
         </div>
       </div>
-      <p
-        aria-hidden
-        className="wordmark pointer-events-none absolute -right-4 -bottom-[0.12em] select-none text-[clamp(80px,12vw,180px)] text-on-dark/10"
-      >
-        pripazi<span className="text-accent/40">.ba</span>
-      </p>
+      <ol className="space-y-3">
+        {f.steps.map((step, i) => {
+          const Icon = icons[i];
+          return (
+            <li key={step.title} className="flex items-center gap-4 rounded-2xl border border-on-dark/10 bg-on-dark/[0.06] p-4 sm:p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-text">
+                <Icon className="size-5" strokeWidth={1.9} aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="font-semibold">
+                  <span className="mr-1.5 text-on-dark-muted tabular-nums">{i + 1}.</span>
+                  {step.title}
+                </p>
+                <p className="mt-0.5 text-sm text-on-dark-muted">{step.text}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
