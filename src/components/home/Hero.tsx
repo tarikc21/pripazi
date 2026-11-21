@@ -41,8 +41,8 @@ export function Hero({ image, examples }: { image: string; examples: HeroExample
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[55%] bg-gradient-to-b from-transparent to-primary-deep" />
 
       <div aria-hidden className="pointer-events-none select-none">
-        <p className="wordmark animate-float-in pb-[0.22em] text-center text-[clamp(64px,min(27vw,28svh),400px)] leading-[0.9] text-on-dark [animation-delay:120ms]">
-          pripazi
+        <p className="wordmark animate-float-in pb-[0.25em] text-center text-[clamp(56px,min(19.5vw,33svh),440px)] leading-[0.9] text-on-dark [animation-delay:120ms]">
+          pripazi<span className="text-accent">.ba</span>
         </p>
       </div>
     </section>
