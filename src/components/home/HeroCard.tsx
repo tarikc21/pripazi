@@ -38,7 +38,7 @@ export function HeroCard({ examples }: { examples: HeroExample[] }) {
               i === index ? "opacity-100" : "pointer-events-none opacity-0",
             )}
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-bg-soft">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-bg-soft [@media(max-height:760px)]:aspect-[16/9]">
               <Image src={ex.image} alt="" fill sizes="300px" className="object-cover" preload={i === 0} />
               <span className="absolute top-2 left-2 rounded-full bg-surface/95 px-2.5 py-1 text-[11px] font-semibold text-muted">
                 {t.hero.exampleLabel}
