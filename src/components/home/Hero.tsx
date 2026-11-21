@@ -1,0 +1,46 @@
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { t } from "@/i18n";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Layout";
+import { HeroCard, type HeroExample } from "./HeroCard";
+
+/** Hero sekcija početne (PLAN.md 3.4) */
+export function Hero({ image, examples }: { image: string; examples: HeroExample[] }) {
+  return (
+    <section className="relative isolate flex min-h-[85svh] flex-col overflow-hidden bg-primary-deep text-on-dark md:min-h-[100svh]">
+      <Image src={image} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
+      <div className="absolute inset-0 -z-10 bg-[image:var(--hero-overlay)]" aria-hidden />
+
+      <Container className="flex flex-1 items-center pt-24 pb-8 sm:pt-28">
+        <div className="grid w-full items-center gap-10 md:grid-cols-[1fr_auto]">
+          <div className="max-w-xl animate-float-in">
+            <h1 className="text-[36px] leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[56px]">
+              {t.hero.titleLine1}
+              <br />
+              {t.hero.titleLine2}
+            </h1>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-on-dark-muted sm:text-xl">{t.hero.subtitle}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/nudim" variant="light" size="lg" leadingIcon={<ArrowRight className="size-4" />}>
+                {t.hero.findService}
+              </ButtonLink>
+              <ButtonLink href="/oglas/novi?tip=nudim" variant="outline-light" size="lg">
+                {t.hero.offerService}
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="hidden animate-float-in [animation-delay:200ms] md:block">
+            <HeroCard examples={examples} />
+          </div>
+        </div>
+      </Container>
+
+      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
+        <p className="wordmark -mb-[0.1em] animate-float-in text-center text-[clamp(80px,29.5vw,460px)] text-on-dark [animation-delay:120ms]">
+          pripazi
+        </p>
+      </div>
+    </section>
+  );
+}

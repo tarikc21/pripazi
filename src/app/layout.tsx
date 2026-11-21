@@ -1,0 +1,47 @@
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { t } from "@/i18n";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { MobileNav } from "@/components/layout/MobileNav";
+import { siteUrl } from "@/lib/site";
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: t.meta.title,
+    template: `%s | ${t.meta.siteName}`,
+  },
+  description: t.meta.description,
+  openGraph: {
+    type: "website",
+    locale: "bs_BA",
+    siteName: t.meta.siteName,
+    title: t.meta.title,
+    description: t.meta.description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0f2e23", // = --primary-deep (meta tag ne može čitati CSS varijable)
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="bs" className={`${jakarta.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col pb-[68px] md:pb-0">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <MobileNav />
+      </body>
+    </html>
+  );
+}
