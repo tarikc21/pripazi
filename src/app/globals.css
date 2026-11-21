@@ -35,6 +35,8 @@
     color-mix(in srgb, var(--primary-deep) 30%, transparent) 100%
   );
 
+  --hero-fade: linear-gradient(to bottom, var(--primary-deep) 0%, var(--bg-soft) 100%);
+
   --shadow-card: 0 1px 2px rgb(28 27 25 / 0.04), 0 4px 16px rgb(28 27 25 / 0.05);
   --shadow-float: 0 12px 40px rgb(15 46 35 / 0.22);
   --radius-card: 16px;

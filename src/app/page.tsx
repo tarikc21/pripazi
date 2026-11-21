@@ -45,14 +45,15 @@ export default async function HomePage() {
       <Hero image={img(photos.heroHouse, 2000)} examples={heroExamples} />
 
       {/* Pretraga */}
-      <div className="bg-bg pt-8 sm:pt-10">
+      {/* Pretraga u prelazu: tamnozelena iz hera postepeno prelazi u svijetlozelenu */}
+      <div className="bg-[image:var(--hero-fade)] pt-12 pb-4 sm:pt-20 sm:pb-6">
         <Container>
           <SearchBar categories={categories} cities={cities} />
         </Container>
       </div>
 
       {/* Kategorije */}
-      <Section labelledBy="kategorije" className="pt-14 sm:pt-20">
+      <Section tone="soft" labelledBy="kategorije" className="pt-14 sm:pt-20">
         <SectionHeader id="kategorije" title={t.categories.title} subtitle={t.categories.subtitle} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => (
@@ -64,7 +65,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Dijaspora */}
-      <Section tone="soft" labelledBy="dijaspora">
+      <Section labelledBy="dijaspora">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface shadow-card">
             <Image
@@ -99,7 +100,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Najbolje ocijenjeni */}
-      <Section labelledBy="najbolji">
+      <Section tone="soft" labelledBy="najbolji">
         <SectionHeader
           id="najbolji"
           title={t.topProviders.title}
@@ -120,7 +121,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Najnoviji oglasi */}
-      <Section tone="soft" labelledBy="najnoviji">
+      <Section labelledBy="najnoviji">
         <SectionHeader
           id="najnoviji"
           title={t.latest.title}
@@ -141,7 +142,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Kako radi */}
-      <Section id="kako-radi" labelledBy="kako-radi-naslov" className="scroll-mt-20">
+      <Section tone="soft" id="kako-radi" labelledBy="kako-radi-naslov" className="scroll-mt-20">
         <SectionHeader id="kako-radi-naslov" title={t.howItWorks.title} subtitle={t.howItWorks.subtitle} />
         <ol className="grid gap-5 md:grid-cols-3">
           {t.howItWorks.steps.map((step, i) => {

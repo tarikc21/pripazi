@@ -36,8 +36,11 @@ export function Hero({ image, examples }: { image: string; examples: HeroExample
         </div>
       </Container>
 
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-        <p className="wordmark -mb-[0.1em] animate-float-in text-center text-[clamp(80px,29.5vw,460px)] text-on-dark [animation-delay:120ms]">
+      {/* Donji dio fotografije prelazi u punu tamnozelenu, da se hero mirno spoji s trakom ispod */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[55%] bg-gradient-to-b from-transparent to-primary-deep" />
+
+      <div aria-hidden className="pointer-events-none select-none">
+        <p className="wordmark animate-float-in pb-[0.14em] text-center text-[clamp(80px,27vw,400px)] leading-[0.9] text-on-dark [animation-delay:120ms]">
           pripazi
         </p>
       </div>
