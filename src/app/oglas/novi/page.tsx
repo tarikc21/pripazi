@@ -21,9 +21,9 @@ async function NewListing({ searchParams }: { searchParams: PageProps<"/oglas/no
 
   const user = await getCurrentUser();
   if (!user) {
-    // PLAN.md 4: neprijavljen → registracija, pa nazad na formu
+    // Neprijavljen → prijava (s linkom na registraciju), pa nazad na formu
     const back = `/oglas/novi${tip ? `?tip=${tip}` : ""}`;
-    redirect(`/registracija?next=${encodeURIComponent(back)}`);
+    redirect(`/prijava?next=${encodeURIComponent(back)}`);
   }
 
   const [categories, cities] = await Promise.all([getCategories(), getCities()]);
