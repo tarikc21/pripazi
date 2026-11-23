@@ -4,6 +4,7 @@ import { DATA_TAG } from "@/lib/data/tags";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/auth";
+import { siteUrl } from "@/lib/site";
 
 /**
  * Povratak iz emaila za potvrdu ili s Google prijave.
@@ -28,8 +29,15 @@ export async function GET(request: NextRequest) {
   // Prva Google prijava pravi novi profil
   if (ok) revalidateTag(DATA_TAG, "max");
 
+  // Produkcija: uvijek fiksna adresa stranice (Host zaglavlju se ne vjeruje).
+  // Dev: adresa koju je browser otvorio (localhost ili IP na Wi-Fi mreži; 0.0.0.0 nije upotrebljiv).
+  const origin =
+    process.env.NODE_ENV === "production"
+      ? siteUrl
+      : `${url.protocol}//${request.headers.get("host") ?? url.host}`;
+
   const target = ok
-    ? new URL(`${next}${next.includes("?") ? "&" : "?"}potvrdjeno=1`, url.origin)
-    : new URL(`/prijava?greska=link&next=${encodeURIComponent(next)}`, url.origin);
+    ? new URL(`${next}${next.includes("?") ? "&" : "?"}potvrdjeno=1`, origin)
+    : new URL(`/prijava?greska=link&next=${encodeURIComponent(next)}`, origin);
   return NextResponse.redirect(target);
 }

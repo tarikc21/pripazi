@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { DATA_TAG } from "@/lib/data/tags";
 import { t } from "@/i18n";
 import { createServerSupabase } from "@/lib/supabase/server";
@@ -78,7 +78,10 @@ export async function signUpAction(_prev: AuthState, fd: FormData): Promise<Auth
   // Novi profil (trigger u bazi) treba odmah biti vidljiv na javnim stranicama
   updateTag(DATA_TAG);
   // Ako je potvrda emaila isključena u Supabase-u, korisnik je odmah prijavljen
-  if (data.session) redirect(next);
+  if (data.session) {
+    refresh();
+    redirect(next);
+  }
   return { sentTo: values.email };
 }
 
@@ -90,6 +93,8 @@ export async function signInAction(_prev: AuthState, fd: FormData): Promise<Auth
   const supabase = await createServerSupabase();
   const { error } = await supabase.auth.signInWithPassword({ email: values.email, password });
   if (error) return { error: message(error), values };
+  // Browser zaboravlja stranice zapamćene dok korisnik nije bio prijavljen (npr. /oglas/novi → /prijava)
+  refresh();
   redirect(safeNext(values.next));
 }
 
@@ -107,5 +112,6 @@ export async function signInWithGoogleAction(fd: FormData): Promise<void> {
 export async function signOutAction(): Promise<void> {
   const supabase = await createServerSupabase();
   await supabase.auth.signOut();
+  refresh();
   redirect("/");
 }

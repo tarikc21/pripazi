@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { t } from "@/i18n";
-import { safeNext } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { getCurrentUser, safeNext } from "@/lib/auth";
 import { AuthCard, AuthCardSkeleton } from "@/components/auth/AuthCard";
 import { Divider, GoogleButton, LoginForm } from "@/components/auth/AuthForms";
 
@@ -15,6 +16,8 @@ const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH === "1";
 async function Login({ searchParams }: { searchParams: PageProps<"/prijava">["searchParams"] }) {
   const sp = await searchParams;
   const next = safeNext(sp.next);
+  // Već prijavljen → pravo tamo kuda je krenuo
+  if (await getCurrentUser()) redirect(next);
   const greska = typeof sp.greska === "string" ? sp.greska : undefined;
   const initialError = greska === "link" ? t.auth.errors.linkInvalid : greska ? t.auth.errors.generic : undefined;
   const registerHref = next === "/racun" ? "/registracija" : `/registracija?next=${encodeURIComponent(next)}`;

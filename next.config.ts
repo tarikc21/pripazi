@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : undefined;
 
 const nextConfig: NextConfig = {
+  // Dev server dostupan s telefona na istoj Wi-Fi mreži (npr. http://192.168.0.18:3000)
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   cacheComponents: true,
   partialPrefetching: false,
   images: {

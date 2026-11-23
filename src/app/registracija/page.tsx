@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { t } from "@/i18n";
-import { safeNext } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { getCurrentUser, safeNext } from "@/lib/auth";
 import { getCities } from "@/lib/data";
 import { abroadCountries, countryNames } from "@/lib/format";
 import { AuthCard, AuthCardSkeleton } from "@/components/auth/AuthCard";
@@ -17,6 +18,8 @@ const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH === "1";
 async function Register({ searchParams }: { searchParams: PageProps<"/registracija">["searchParams"] }) {
   const sp = await searchParams;
   const next = safeNext(sp.next);
+  // Već prijavljen → pravo tamo kuda je krenuo
+  if (await getCurrentUser()) redirect(next);
   const cities = (await getCities()).map((c) => ({ value: c.slug, label: c.name }));
   const countries = abroadCountries
     .map((c) => ({ value: c, label: countryNames[c] }))
