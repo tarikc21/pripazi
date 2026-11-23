@@ -48,14 +48,8 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <p className="mt-12 border-t border-on-dark/15 pt-6 text-xs text-on-dark-muted">{t.footer.rights(year)}</p>
+        <p className="mt-12 border-t border-on-dark/15 py-6 text-xs text-on-dark-muted">{t.footer.rights(year)}</p>
       </Container>
-      <div
-        aria-hidden
-        className="wordmark mt-10 select-none pb-[0.34em] text-center text-[clamp(56px,19vw,280px)] leading-[0.9] text-on-dark/90"
-      >
-        pripazi<span className="text-accent">.ba</span>
-      </div>
     </footer>
   );
 }
