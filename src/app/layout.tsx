@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { LiveHeader, LiveMobileNav } from "@/components/layout/LiveNav";
+import { AccountMenu, LoginLink } from "@/components/layout/Account";
 import { siteUrl } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -35,12 +36,19 @@ export const viewport: Viewport = {
   themeColor: "#0f2e23", // = --primary-deep (meta tag ne može čitati CSS varijable)
 };
 
+/** Dugme „Prijava" u statičkom dijelu; ime prijavljenog korisnika stiže kad se pročitaju kolačići. */
+const account = (
+  <Suspense fallback={<LoginLink />}>
+    <AccountMenu />
+  </Suspense>
+);
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="bs" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col pb-[68px] md:pb-0">
-        <Suspense fallback={<Header pathname={null} />}>
-          <LiveHeader />
+        <Suspense fallback={<Header pathname={null} account={account} />}>
+          <LiveHeader account={account} />
         </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />

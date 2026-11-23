@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
@@ -18,8 +19,11 @@ function isActive(href: string, pathname: string | null) {
   return pathname.startsWith(href);
 }
 
-/** Glavni meni. `pathname` je null dok adresa nije poznata (statički dio stranice), tada nijedan link nije označen. */
-export function Header({ pathname }: { pathname: string | null }) {
+/**
+ * Glavni meni. `pathname` je null dok adresa nije poznata (statički dio stranice), tada nijedan link nije označen.
+ * `account` je dugme „Prijava" ili meni prijavljenog korisnika (stiže kroz Suspense).
+ */
+export function Header({ pathname, account }: { pathname: string | null; account: ReactNode }) {
   return (
     <header className="sticky inset-x-0 top-0 z-40 border-b border-border bg-surface/95 text-text backdrop-blur-sm">
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-6 px-4 sm:h-20 sm:px-6">
@@ -57,12 +61,7 @@ export function Header({ pathname }: { pathname: string | null }) {
             <Plus className="size-4" aria-hidden />
             {t.nav.postListing}
           </Link>
-          <Link
-            href="/prijava"
-            className="inline-flex h-10 items-center rounded-full border border-border px-5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
-          >
-            {t.nav.login}
-          </Link>
+          {account}
         </div>
       </div>
     </header>

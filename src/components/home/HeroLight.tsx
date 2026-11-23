@@ -4,20 +4,28 @@ import { ArrowRight, BadgeCheck, Check, Search, Star } from "lucide-react";
 import { t } from "@/i18n";
 import { Container } from "@/components/ui/Layout";
 import { Avatar } from "@/components/ui/Avatar";
+import { formatRating } from "@/lib/format";
 import { ButtonLink } from "@/components/ui/Button";
+
+export interface FeaturedProvider {
+  name: string;
+  city: string;
+  avatarUrl: string | null;
+  ratingAvg: number;
+  ratingCount: number;
+}
 
 export interface CollagePhotos {
   house: string;
   elder: string;
   dog: string;
-  avatar: string;
 }
 
 /**
  * Svijetli hero: lijevo poruka i dvije glavne radnje (tražim / nudim), desno kolaž
  * s tri prave situacije i malim karticama koje pokazuju povjerenje.
  */
-export function HeroLight({ photos }: { photos: CollagePhotos }) {
+export function HeroLight({ photos, featured }: { photos: CollagePhotos; featured: FeaturedProvider }) {
   const h = t.home;
   return (
     <section className="hero-bg overflow-x-clip pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-[clamp(24px,5svh,80px)]">
@@ -60,14 +68,14 @@ export function HeroLight({ photos }: { photos: CollagePhotos }) {
             </ul>
           </div>
 
-          <Collage photos={photos} />
+          <Collage photos={photos} featured={featured} />
         </div>
       </Container>
     </section>
   );
 }
 
-function Collage({ photos }: { photos: CollagePhotos }) {
+function Collage({ photos, featured }: { photos: CollagePhotos; featured: FeaturedProvider }) {
   const c = t.home.collage;
   return (
     <div className="relative mx-auto h-[360px] w-full max-w-[560px] animate-float-in [animation-delay:150ms] sm:h-[480px] lg:h-[clamp(420px,72svh,540px)]">
@@ -92,14 +100,16 @@ function Collage({ photos }: { photos: CollagePhotos }) {
 
       <span className="absolute top-[40%] left-[4%] inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-xs font-semibold shadow-float sm:left-[10%] sm:text-sm">
         <Star className="size-4 fill-star text-star" aria-hidden />
-        4,9
-        <span className="font-medium text-muted">(23)</span>
+        {formatRating(featured.ratingAvg)}
+        <span className="font-medium text-muted">({featured.ratingCount})</span>
       </span>
 
       <figure className="absolute right-[2%] bottom-[34%] w-[62%] max-w-[270px] rounded-2xl bg-surface p-3 shadow-float sm:p-4">
         <figcaption className="flex items-center gap-2">
-          <Avatar name="Amra H." src={photos.avatar} size={28} />
-          <span className="text-xs font-semibold sm:text-sm">{c.messageFrom}</span>
+          <Avatar name={featured.name} src={featured.avatarUrl} size={28} />
+          <span className="text-xs font-semibold sm:text-sm">
+            {featured.name} · {featured.city}
+          </span>
         </figcaption>
         <blockquote className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">{c.message}</blockquote>
       </figure>

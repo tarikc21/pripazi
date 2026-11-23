@@ -23,5 +23,5 @@ npm run lint
 ## Supabase
 
 1. Napravi projekat na supabase.com
-2. Kopiraj `.env.example` u `.env.local` i upiši URL i anon key
+2. Kopiraj `.env.example` u `.env.local` i upiši Project URL i publishable (anon) ključ
 3. Pokreni migracije iz `supabase/migrations/` (SQL editor ili `supabase db push`), pa `supabase/seed.sql`

@@ -1,7 +1,8 @@
 /**
- * Data sloj. Komponente uvijek zovu ove funkcije, nikad mock nizove direktno.
- * Kad se spoji Supabase, samo se tijela ovih funkcija zamijene upitima.
+ * Data sloj. Komponente uvijek zovu ove funkcije, nikad bazu direktno.
+ * Podaci dolaze iz Supabase-a preko keširanog snimka (snapshot.ts).
  */
+import "server-only";
 import type {
   Category,
   City,
@@ -14,40 +15,19 @@ import type {
   Review,
   SeekFilters,
 } from "@/lib/types";
-import { categories } from "./categories";
-import { cities, cityName } from "./cities";
-import { img, listings, photos, profiles, reviews } from "./mock";
+import { img, photos } from "./mock";
+import { getSnapshot, type Snapshot } from "./snapshot";
 import { trustBreakdown, trustScore } from "@/lib/trust";
 
-/** Referentni datum za mock podatke (Trust Score, starost računa). */
-const MOCK_NOW = new Date("2026-11-21T12:00:00Z");
+// ---------- Pomoćne funkcije nad snimkom ----------
 
-// ---------- Kategorije i gradovi ----------
+const nowOf = (s: Snapshot) => new Date(s.now);
+const cityNameOf = (s: Snapshot, slug: string | null) => (slug ? (s.cities.find((c) => c.slug === slug)?.name ?? slug) : "");
 
-export async function getCategories(): Promise<Category[]> {
-  return [...categories].sort((a, b) => a.sortOrder - b.sortOrder);
-}
-
-export async function getCategory(slug: string): Promise<Category | null> {
-  return categories.find((c) => c.slug === slug) ?? null;
-}
-
-export async function getCities(): Promise<City[]> {
-  return cities;
-}
-
-export async function getCity(slug: string): Promise<City | null> {
-  return cities.find((c) => c.slug === slug) ?? null;
-}
-
-// ---------- Oglasi ----------
-
-const active = () => listings.filter((l) => l.status === "aktivan");
-
-function withAuthor(l: Listing): ListingWithAuthor {
-  const author = profiles.find((p) => p.id === l.userId)!;
-  const category = categories.find((c) => c.slug === l.categorySlug)!;
-  return { ...l, author, category, cityName: cityName(l.city) };
+function withAuthor(s: Snapshot, l: Listing): ListingWithAuthor {
+  const author = s.profiles.find((p) => p.id === l.userId)!;
+  const category = s.categories.find((c) => c.slug === l.categorySlug)!;
+  return { ...l, author, category, cityName: cityNameOf(s, l.city) };
 }
 
 const categoryFallbackImage: Record<string, string> = {
@@ -62,13 +42,13 @@ export function coverImage(l: Listing): string {
 }
 
 /** Oglas „Nudim" kao kartica pružaoca usluge. */
-function offerSummary(l: Listing): ProviderSummary {
-  const profile = profiles.find((p) => p.id === l.userId)!;
+function offerSummary(s: Snapshot, l: Listing): ProviderSummary {
+  const profile = s.profiles.find((p) => p.id === l.userId)!;
   return {
     profile,
-    trustScore: trustScore(profile, MOCK_NOW),
-    cityName: cityName(l.city),
-    categories: categories.filter((c) => c.slug === l.categorySlug),
+    trustScore: trustScore(profile, nowOf(s)),
+    cityName: cityNameOf(s, l.city),
+    categories: s.categories.filter((c) => c.slug === l.categorySlug),
     priceFrom: l.priceMin,
     currency: l.currency,
     coverImage: coverImage(l),
@@ -77,141 +57,162 @@ function offerSummary(l: Listing): ProviderSummary {
   };
 }
 
+// ---------- Kategorije i gradovi ----------
+
+export async function getCategories(): Promise<Category[]> {
+  return (await getSnapshot()).categories;
+}
+
+export async function getCategory(slug: string): Promise<Category | null> {
+  return (await getSnapshot()).categories.find((c) => c.slug === slug) ?? null;
+}
+
+export async function getCities(): Promise<City[]> {
+  return (await getSnapshot()).cities;
+}
+
+export async function getCity(slug: string): Promise<City | null> {
+  return (await getSnapshot()).cities.find((c) => c.slug === slug) ?? null;
+}
+
+// ---------- Oglasi ----------
+
 export async function getLatestListings(opts: { type?: ListingType; limit?: number } = {}): Promise<ListingWithAuthor[]> {
-  return active()
+  const s = await getSnapshot();
+  return s.listings
     .filter((l) => !opts.type || l.type === opts.type)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, opts.limit ?? 20)
-    .map(withAuthor);
+    .map((l) => withAuthor(s, l));
 }
 
 /** Lista „Nudim" s filterima i sortiranjem (PLAN.md 5.3). */
 export async function getOfferListings(f: OfferFilters = {}): Promise<ProviderSummary[]> {
-  const items = active()
+  const s = await getSnapshot();
+  const items = s.listings
     .filter((l) => l.type === "nudim")
     .filter((l) => !f.kategorija || l.categorySlug === f.kategorija)
     .filter((l) => !f.grad || l.city === f.grad)
-    .map((l) => ({ l, s: offerSummary(l) }))
-    .filter(({ s }) => !f.provjereni || s.profile.idVerified)
-    .filter(({ s }) => !f.minOcjena || (s.profile.ratingCount > 0 && s.profile.ratingAvg >= f.minOcjena));
+    .map((l) => ({ l, o: offerSummary(s, l) }))
+    .filter(({ o }) => !f.provjereni || o.profile.idVerified)
+    .filter(({ o }) => !f.minOcjena || (o.profile.ratingCount > 0 && o.profile.ratingAvg >= f.minOcjena));
 
   const sort = f.sort ?? "pouzdani";
   items.sort((a, b) => {
     if (sort === "novi") return b.l.createdAt.localeCompare(a.l.createdAt);
-    if (sort === "ocjena") return b.s.profile.ratingAvg - a.s.profile.ratingAvg || b.s.profile.ratingCount - a.s.profile.ratingCount;
-    return b.s.trustScore - a.s.trustScore;
+    if (sort === "ocjena") return b.o.profile.ratingAvg - a.o.profile.ratingAvg || b.o.profile.ratingCount - a.o.profile.ratingCount;
+    return b.o.trustScore - a.o.trustScore;
   });
-  return items.map(({ s }) => s);
+  return items.map(({ o }) => o);
 }
 
 /** Lista „Tražim" s filterima, najnovije prvo (PLAN.md 5.2). */
 export async function getSeekListings(f: SeekFilters = {}): Promise<ListingWithAuthor[]> {
-  return active()
+  const s = await getSnapshot();
+  return s.listings
     .filter((l) => l.type === "trazim")
     .filter((l) => !f.kategorija || l.categorySlug === f.kategorija)
     .filter((l) => !f.grad || l.city === f.grad)
     .filter((l) => !f.ucestalost || l.frequency === f.ucestalost)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .map(withAuthor);
+    .map((l) => withAuthor(s, l));
 }
 
 export async function getListingBySlug(slug: string) {
-  const l = active().find((x) => x.slug === slug);
+  const s = await getSnapshot();
+  const l = s.listings.find((x) => x.slug === slug);
   if (!l) return null;
-  const author = profiles.find((p) => p.id === l.userId)!;
-  return { listing: withAuthor(l), trustScore: trustScore(author, MOCK_NOW), trust: trustBreakdown(author, MOCK_NOW), cover: coverImage(l) };
+  const author = s.profiles.find((p) => p.id === l.userId)!;
+  return {
+    listing: withAuthor(s, l),
+    trustScore: trustScore(author, nowOf(s)),
+    trust: trustBreakdown(author, nowOf(s)),
+    cover: coverImage(l),
+  };
 }
 
 export async function getAllListingSlugs(): Promise<string[]> {
-  return active().map((l) => l.slug);
+  return (await getSnapshot()).listings.map((l) => l.slug);
 }
 
 /** Slični oglasi: ista vrsta i kategorija, prvo iz istog grada. */
 export async function getSimilarListings(l: Listing, limit = 3): Promise<ListingWithAuthor[]> {
-  return active()
+  const s = await getSnapshot();
+  return s.listings
     .filter((x) => x.id !== l.id && x.type === l.type && x.categorySlug === l.categorySlug)
     .sort((a, b) => Number(b.city === l.city) - Number(a.city === l.city) || b.createdAt.localeCompare(a.createdAt))
     .slice(0, limit)
-    .map(withAuthor);
+    .map((x) => withAuthor(s, x));
 }
 
 /** Oglasi za SEO stranicu kategorija + (opcionalno) grad. */
 export async function getCategoryCityListings(categorySlug: string, citySlug?: string) {
-  const match = (l: Listing) => l.categorySlug === categorySlug && (!citySlug || l.city === citySlug);
-  const all = active().filter(match);
+  const s = await getSnapshot();
+  const all = s.listings.filter((l) => l.categorySlug === categorySlug && (!citySlug || l.city === citySlug));
   return {
-    offers: all.filter((l) => l.type === "nudim").map(offerSummary),
-    seeks: all.filter((l) => l.type === "trazim").map(withAuthor),
+    offers: all.filter((l) => l.type === "nudim").map((l) => offerSummary(s, l)),
+    seeks: all.filter((l) => l.type === "trazim").map((l) => withAuthor(s, l)),
   };
 }
 
 // ---------- Profili ----------
 
 export async function getProfile(id: string): Promise<Profile | null> {
-  return profiles.find((p) => p.id === id) ?? null;
+  return (await getSnapshot()).profiles.find((p) => p.id === id) ?? null;
 }
 
 export async function getAllProfileIds(): Promise<string[]> {
-  return profiles.map((p) => p.id);
+  const s = await getSnapshot();
+  // Samo profili koji imaju oglas ili recenziju (ostali su prazni i ne trebaju Googleu)
+  return s.profiles
+    .filter((p) => s.listings.some((l) => l.userId === p.id) || s.reviews.some((r) => r.revieweeId === p.id))
+    .map((p) => p.id);
 }
 
-/** Raspodjela ocjena 5★…1★ koja odgovara prosjeku i broju (dok nema stvarnih recenzija u bazi). */
-function ratingDistribution(avg: number, count: number): Record<1 | 2 | 3 | 4 | 5, number> {
-  const d = { 5: count, 4: 0, 3: 0, 2: 0, 1: 0 };
-  let deficit = Math.round(count * (5 - avg));
-  // Prvo 5★ → 4★, a ako to nije dovoljno, 4★ → 3★ itd.
-  for (const [from, to] of [[5, 4], [4, 3], [3, 2], [2, 1]] as const) {
-    while (deficit > 0 && d[from] > 0) {
-      d[from]--;
-      d[to]++;
-      deficit--;
-    }
-  }
+function distributionOf(list: Review[]): Record<1 | 2 | 3 | 4 | 5, number> {
+  const d = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  for (const r of list) d[r.rating]++;
   return d;
 }
 
 export async function getProfilePage(id: string) {
-  const profile = profiles.find((p) => p.id === id);
+  const s = await getSnapshot();
+  const profile = s.profiles.find((p) => p.id === id);
   if (!profile) return null;
-  const factors = trustBreakdown(profile, MOCK_NOW);
-  const own = active()
+  const own = s.listings
     .filter((l) => l.userId === id)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .map(withAuthor);
-  const profileReviews: Review[] = reviews
-    .filter((r) => r.revieweeId === id)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const profileReviews = s.reviews.filter((r) => r.revieweeId === id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return {
     profile,
-    cityName: cityName(profile.city),
-    trust: { factors, total: trustScore(profile, MOCK_NOW) },
-    listings: own,
-    offers: active()
-      .filter((l) => l.userId === id && l.type === "nudim")
-      .map(offerSummary),
+    cityName: cityNameOf(s, profile.city),
+    trust: { factors: trustBreakdown(profile, nowOf(s)), total: trustScore(profile, nowOf(s)) },
+    listings: own.map((l) => withAuthor(s, l)),
+    offers: own.filter((l) => l.type === "nudim").map((l) => offerSummary(s, l)),
     reviews: profileReviews,
-    distribution: ratingDistribution(profile.ratingAvg, profile.ratingCount),
+    distribution: distributionOf(profileReviews),
   };
 }
 
 // ---------- Početna ----------
 
 export async function getTopProviders(limit = 4): Promise<ProviderSummary[]> {
-  return profiles
-    .filter((p) => p.role !== "trazim")
+  const s = await getSnapshot();
+  return s.profiles
+    .filter((p) => s.listings.some((l) => l.userId === p.id && l.type === "nudim"))
     .map((p): ProviderSummary => {
-      const own = active().filter((l) => l.userId === p.id && l.type === "nudim");
-      const cats = categories.filter((c) => own.some((l) => l.categorySlug === c.slug));
+      const own = s.listings.filter((l) => l.userId === p.id && l.type === "nudim");
+      const cats = s.categories.filter((c) => own.some((l) => l.categorySlug === c.slug));
       const prices = own.map((l) => l.priceMin).filter((n): n is number => n !== null);
       const first = own[0];
       return {
         profile: p,
-        trustScore: trustScore(p, MOCK_NOW),
-        cityName: cityName(p.city),
+        trustScore: trustScore(p, nowOf(s)),
+        cityName: cityNameOf(s, p.city),
         categories: cats,
         priceFrom: prices.length ? Math.min(...prices) : null,
         currency: first?.currency ?? "KM",
-        coverImage: first ? coverImage(first) : img(categoryFallbackImage[cats[0]?.slug ?? "ostalo"]),
+        coverImage: coverImage(first),
         listingSlug: first?.slug ?? null,
       };
     })
@@ -219,9 +220,15 @@ export async function getTopProviders(limit = 4): Promise<ProviderSummary[]> {
     .slice(0, limit);
 }
 
-/** Profil s razlaganjem Trust Score-a (primjer na početnoj). */
-export async function getTrustExample(profileId = "p-amra") {
-  const profile = profiles.find((p) => p.id === profileId)!;
-  const factors = trustBreakdown(profile, MOCK_NOW);
-  return { profile, cityName: cityName(profile.city), factors, total: trustScore(profile, MOCK_NOW) };
+/** Najpouzdaniji pružalac usluge s razlaganjem Trust Score-a (primjer na početnoj). */
+export async function getTrustExample() {
+  const s = await getSnapshot();
+  const [top] = await getTopProviders(1);
+  const profile = top?.profile ?? s.profiles[0];
+  return {
+    profile,
+    cityName: cityNameOf(s, profile.city),
+    factors: trustBreakdown(profile, nowOf(s)),
+    total: trustScore(profile, nowOf(s)),
+  };
 }

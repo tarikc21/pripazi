@@ -56,7 +56,13 @@ export default async function HomePage() {
           house: img(photos.house1, 1000),
           elder: img(photos.elder1, 700),
           dog: img(photos.dog3, 500),
-          avatar: img("1494790108377-be9c29b29330", 80, 80),
+        }}
+        featured={{
+          name: trust.profile.fullName,
+          city: trust.cityName,
+          avatarUrl: trust.profile.avatarUrl,
+          ratingAvg: trust.profile.ratingAvg,
+          ratingCount: trust.profile.ratingCount,
         }}
       />
 

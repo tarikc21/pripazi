@@ -5,12 +5,27 @@ export const countryNames: Record<string, string> = {
   DE: "Njemačka",
   AT: "Austrija",
   CH: "Švicarska",
-  US: "SAD",
   SE: "Švedska",
   NL: "Holandija",
+  BE: "Belgija",
+  DK: "Danska",
+  NO: "Norveška",
+  FR: "Francuska",
+  IT: "Italija",
   SI: "Slovenija",
   HR: "Hrvatska",
+  RS: "Srbija",
+  ME: "Crna Gora",
+  GB: "Velika Britanija",
+  IE: "Irska",
+  US: "SAD",
+  CA: "Kanada",
+  AU: "Australija",
+  TR: "Turska",
 };
+
+/** Države dijaspore za registraciju (bez BiH) */
+export const abroadCountries = Object.keys(countryNames).filter((c) => c !== "BA");
 
 export function formatPrice(min: number | null, max: number | null, currency: Currency): string | null {
   if (min === null && max === null) return null;
