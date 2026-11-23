@@ -28,7 +28,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
   const location = user.country === "BA" ? cityName(user.city) || countryNames.BA : countryNames[user.country] ?? user.country;
 
   const links = [
-    { href: "/racun/oglasi", label: A.myListings, Icon: ClipboardList, soon: true },
+    { href: "/racun/oglasi", label: A.myListings, Icon: ClipboardList, soon: false },
     { href: "/poruke", label: A.messages, Icon: MessageCircle, soon: true },
     { href: "/racun/verifikacija", label: A.verification, Icon: BadgeCheck, soon: true },
     { href: "/racun/recenzije", label: A.reviews, Icon: Star, soon: true },

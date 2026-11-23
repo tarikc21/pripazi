@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,6 +18,7 @@ import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { Flag } from "@/components/ui/Flag";
 import { ScoreRing } from "@/components/ui/TrustMeter";
 import { TimeAgo } from "@/components/ui/TimeAgo";
+import { Flash } from "@/components/ui/Flash";
 import { SeekingCard } from "@/components/listings/SeekingCard";
 
 /**
@@ -98,6 +100,9 @@ export default async function ListingPage({ params }: PageProps<"/oglas/[slug]">
       {serviceLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />}
       <div className="hero-bg border-b border-border">
         <Container className="pt-6 pb-8">
+          <Suspense fallback={null}>
+            <Flash param="objavljeno" messages={{ "1": t.myListings.created }} />
+          </Suspense>
           <Breadcrumbs
             siteUrl={siteUrl}
             items={[
