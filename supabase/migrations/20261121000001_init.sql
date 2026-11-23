@@ -1,7 +1,5 @@
 -- Pripazi.ba – početna šema (PLAN.md tačka 6)
 
-create extension if not exists pg_trgm;
-
 -- ---------- Tipovi ----------
 create type public.user_role as enum ('trazim', 'nudim', 'oboje');
 create type public.listing_type as enum ('trazim', 'nudim');
@@ -32,7 +30,7 @@ create table public.categories (
 -- ---------- Profili ----------
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
-  full_name text not null check (char_length(full_name) between 2 and 80),
+  full_name text not null check (char_length(full_name) between 1 and 80),
   avatar_url text,
   role public.user_role not null default 'trazim',
   city text references public.cities (slug),
@@ -82,7 +80,6 @@ create table public.listings (
 
 create index listings_browse_idx on public.listings (type, status, category_id, city, created_at desc);
 create index listings_user_idx on public.listings (user_id);
-create index listings_title_trgm_idx on public.listings using gin (title gin_trgm_ops);
 
 -- ---------- Razgovori i poruke ----------
 create table public.conversations (
@@ -166,14 +163,23 @@ for each row execute function public.set_updated_at();
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
+  -- Nepoznate vrijednosti iz forme se ignorišu, da registracija nikad ne pukne zbog njih
   insert into public.profiles (id, full_name, avatar_url, role, city, country)
   values (
     new.id,
-    coalesce(nullif(new.raw_user_meta_data ->> 'full_name', ''), split_part(new.email, '@', 1)),
+    left(coalesce(nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''), split_part(new.email, '@', 1)), 80),
     new.raw_user_meta_data ->> 'avatar_url',
-    coalesce((new.raw_user_meta_data ->> 'role')::public.user_role, 'trazim'),
-    nullif(new.raw_user_meta_data ->> 'city', ''),
-    coalesce(nullif(new.raw_user_meta_data ->> 'country', ''), 'BA')
+    case
+      when new.raw_user_meta_data ->> 'role' in ('trazim', 'nudim', 'oboje')
+        then (new.raw_user_meta_data ->> 'role')::public.user_role
+      else 'trazim'
+    end,
+    (select c.slug from public.cities c where c.slug = new.raw_user_meta_data ->> 'city'),
+    case
+      when upper(new.raw_user_meta_data ->> 'country') ~ '^[A-Z]{2}$'
+        then upper(new.raw_user_meta_data ->> 'country')
+      else 'BA'
+    end
   );
   return new;
 end $$;

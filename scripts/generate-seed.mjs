@@ -22,8 +22,8 @@ on conflict (slug) do nothing;
 select setval('public.categories_id_seq', (select max(id) from public.categories));
 
 -- ---------- Primjer korisnici (trigger handle_new_user pravi profile) ----------
-insert into auth.users (id, instance_id, aud, role, email, email_confirmed_at, raw_user_meta_data, created_at, updated_at) values
-${profiles.map((p, i) => `  (${q(ids[p.id])}, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'primjer${i + 1}@pripazi.ba', now(), jsonb_build_object('full_name', ${q(p.fullName)}), ${q(p.createdAt)}, now())`).join(",\n")}
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, confirmation_token, recovery_token, email_change_token_new, email_change, created_at, updated_at) values
+${profiles.map((p, i) => `  (${q(ids[p.id])}, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'primjer${i + 1}@pripazi.ba', '', now(), '{"provider":"email","providers":["email"]}'::jsonb, jsonb_build_object('full_name', ${q(p.fullName)}), '', '', '', '', ${q(p.createdAt)}, now())`).join(",\n")}
 on conflict (id) do nothing;
 
 ${profiles.map((p) => `update public.profiles set full_name = ${q(p.fullName)}, avatar_url = ${q(p.avatarUrl)}, role = ${q(p.role)}, city = ${q(p.city)}, country = ${q(p.country)}, bio = ${q(p.bio)}, languages = ${arr(p.languages)}, phone_verified = ${p.phoneVerified}, id_verified = ${p.idVerified}, created_at = ${q(p.createdAt)} where id = ${q(ids[p.id])};`).join("\n")}
