@@ -70,7 +70,9 @@ export default async function ListingPage({ params }: PageProps<"/oglas/[slug]">
   const P = t.listingPage;
   const isOffer = listing.type === "nudim";
   const price = formatPrice(listing.priceMin, listing.priceMax, listing.currency) ?? t.listing.priceByAgreement;
-  const loginToMessage = `/prijava?next=${encodeURIComponent(`/oglas/${slug}`)}`;
+  // Poruka: /poruke/novi sam traži prijavu i vraća nazad (PLAN.md 4)
+  const messageHref = `/poruke/novi?oglas=${slug}`;
+  const loginToReport = `/prijava?next=${encodeURIComponent(`/oglas/${slug}`)}`;
   const listHref = isOffer ? "/nudim" : "/trazim";
 
   const serviceLd = isOffer
@@ -213,7 +215,7 @@ export default async function ListingPage({ params }: PageProps<"/oglas/[slug]">
               </div>
             )}
 
-            <ButtonLink href={loginToMessage} size="lg" className="mt-5 w-full" icon={<MessageCircle className="size-4" />}>
+            <ButtonLink href={messageHref} size="lg" className="mt-5 w-full" icon={<MessageCircle className="size-4" />}>
               {P.sendMessage}
             </ButtonLink>
             <p className="mt-2 text-center text-xs text-muted">{P.sendMessageNote}</p>
@@ -236,7 +238,7 @@ export default async function ListingPage({ params }: PageProps<"/oglas/[slug]">
               ))}
             </ul>
             <Link
-              href={loginToMessage}
+              href={loginToReport}
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-danger hover:underline"
             >
               <FlagIcon className="size-4" aria-hidden />

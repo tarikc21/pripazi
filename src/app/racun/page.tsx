@@ -29,7 +29,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
 
   const links = [
     { href: "/racun/oglasi", label: A.myListings, Icon: ClipboardList, soon: false },
-    { href: "/poruke", label: A.messages, Icon: MessageCircle, soon: true },
+    { href: "/poruke", label: A.messages, Icon: MessageCircle, soon: false },
     { href: "/racun/verifikacija", label: A.verification, Icon: BadgeCheck, soon: true },
     { href: "/racun/recenzije", label: A.reviews, Icon: Star, soon: true },
     { href: `/profil/${user.id}`, label: A.profile, Icon: UserRound, soon: false },

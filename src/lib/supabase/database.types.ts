@@ -94,6 +94,7 @@ export type Database = {
           created_at: string
           deal_confirmed_at: string | null
           id: number
+          last_message_at: string | null
           listing_id: number | null
           user_a: string
           user_b: string
@@ -104,6 +105,7 @@ export type Database = {
           created_at?: string
           deal_confirmed_at?: string | null
           id?: number
+          last_message_at?: string | null
           listing_id?: number | null
           user_a: string
           user_b: string
@@ -114,6 +116,7 @@ export type Database = {
           created_at?: string
           deal_confirmed_at?: string | null
           id?: number
+          last_message_at?: string | null
           listing_id?: number | null
           user_a?: string
           user_b?: string
