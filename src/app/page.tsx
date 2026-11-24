@@ -9,6 +9,7 @@ import {
 import { img, photos } from "@/lib/data/mock";
 import { siteUrl } from "@/lib/site";
 import { Section, SectionHeader } from "@/components/ui/Layout";
+import { EmptyState } from "@/components/ui/PageParts";
 import { ProviderCard } from "@/components/listings/ProviderCard";
 import { SeekingCard } from "@/components/listings/SeekingCard";
 import { HeroLight } from "@/components/home/HeroLight";
@@ -95,8 +96,10 @@ export default async function HomePage() {
               label: h.listings.tabOffer,
               href: "/nudim",
               hrefLabel: h.listings.allOffer,
-              content: (
-                <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+              content: providers.length === 0 ? (
+                <EmptyState title={t.lists.offer.empty} text={t.lists.offer.emptyText} cta={t.lists.offer.emptyCta} href="/oglas/novi?tip=trazim" />
+              ) : (
+                <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
                   {providers.map((p) => (
                     <li key={p.profile.id} className="flex w-[78%] shrink-0 snap-start sm:w-auto">
                       <ProviderCard provider={p} />
@@ -110,7 +113,9 @@ export default async function HomePage() {
               label: h.listings.tabSeek,
               href: "/trazim",
               hrefLabel: h.listings.allSeek,
-              content: (
+              content: seeking.length === 0 ? (
+                <EmptyState title={t.lists.seek.empty} text={t.lists.seek.emptyText} cta={t.lists.seek.emptyCta} href="/oglas/novi?tip=nudim" />
+              ) : (
                 <ul className="grid gap-5 md:grid-cols-3">
                   {seeking.map((l) => (
                     <li key={l.id} className="flex">

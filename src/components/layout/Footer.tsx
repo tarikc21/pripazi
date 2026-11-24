@@ -25,10 +25,10 @@ export function Footer() {
           </div>
           <div>
             <h2 className="text-sm font-semibold">{t.footer.services}</h2>
-            <ul className="mt-4 space-y-2 text-sm text-on-dark-muted">
+            <ul className="mt-3 text-sm text-on-dark-muted">
               {categories.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/${c.slug}`} className="hover:text-on-dark">
+                  <Link href={`/${c.slug}`} className="inline-block py-1.5 hover:text-on-dark">
                     {c.name}
                   </Link>
                 </li>
@@ -37,10 +37,10 @@ export function Footer() {
           </div>
           <div>
             <h2 className="text-sm font-semibold">{t.footer.platform}</h2>
-            <ul className="mt-4 space-y-2 text-sm text-on-dark-muted">
+            <ul className="mt-3 text-sm text-on-dark-muted">
               {platformLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-on-dark">
+                  <Link href={l.href} className="inline-block py-1.5 hover:text-on-dark">
                     {l.label}
                   </Link>
                 </li>

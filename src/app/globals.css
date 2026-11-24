@@ -154,3 +154,19 @@ h4 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Browser površine u bojama stranice */
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  color: var(--text);
+}
+
+html {
+  accent-color: var(--primary);
+  caret-color: var(--primary);
+  scrollbar-color: color-mix(in srgb, var(--primary) 35%, transparent) transparent;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}

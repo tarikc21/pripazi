@@ -71,7 +71,6 @@ export const bs = {
     },
   },
   home: {
-    eyebrow: "Za sve koji su daleko od kuće",
     titleStart: "Neko ko će",
     titleHighlight: "pripaziti",
     titleEnd: "dok si daleko.",
@@ -94,7 +93,6 @@ export const bs = {
       browse: "Pogledaj",
     },
     trust: {
-      eyebrow: "Povjerenje",
       title: "Kako znaš kome možeš vjerovati",
       text: "Svaki profil ima Trust Score od 0 do 100. Računa se sam, iz provjera i stvarnih recenzija, i niko ga ne može kupiti.",
       points: [

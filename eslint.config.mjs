@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skillovi za Claude Code (tuđi kod, ne dio aplikacije)
+    ".claude/**",
   ]),
 ]);
 

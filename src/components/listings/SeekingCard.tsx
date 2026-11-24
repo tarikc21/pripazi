@@ -13,7 +13,7 @@ export function SeekingCard({ listing }: { listing: ListingWithAuthor }) {
   const price = formatPrice(listing.priceMin, listing.priceMax, listing.currency);
   const { author } = listing;
   return (
-    <article className="relative flex w-full flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-card transition-shadow hover:shadow-float">
+    <article className="relative flex w-full flex-col gap-4 rounded-card border border-border bg-surface p-5 transition-colors hover:border-primary/40">
       <div className="flex items-center justify-between gap-3">
         <Pill>
           <CategoryIcon name={listing.category.icon} className="size-3.5 text-primary" />

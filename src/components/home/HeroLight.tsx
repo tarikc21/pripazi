@@ -32,11 +32,7 @@ export function HeroLight({ photos, featured }: { photos: CollagePhotos; feature
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div className="relative z-10 animate-float-in">
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-muted sm:text-sm">
-              <span className="size-2 rounded-full bg-accent" aria-hidden />
-              {h.eyebrow}
-            </p>
-            <h1 className="mt-5 text-[40px] leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[clamp(44px,min(4.6vw,8.5svh),68px)]">
+            <h1 className="text-[40px] leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[clamp(44px,min(4.6vw,8.5svh),68px)]">
               {h.titleStart} <span className="text-primary">{h.titleHighlight}</span>
               <br className="hidden sm:block" /> {h.titleEnd}
             </h1>
@@ -52,13 +48,13 @@ export function HeroLight({ photos, featured }: { photos: CollagePhotos; feature
             </div>
             <Link
               href="/oglas/novi?tip=trazim"
-              className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
             >
               {h.postRequest}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
 
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
               {h.facts.map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <Check className="size-4 text-primary" aria-hidden />

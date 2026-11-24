@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 interface Tab {
@@ -20,10 +21,9 @@ export function ListingTabs({ title, tabs }: { title: string; tabs: Tab[] }) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="text-3xl sm:text-4xl">{title}</h2>
-          <div role="tablist" aria-label={title} className="mt-5 inline-flex rounded-full border border-border bg-surface p-1">
+      <h2 className="text-3xl sm:text-4xl">{title}</h2>
+      <div className="mt-5 mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div role="tablist" aria-label={title} className="inline-flex rounded-full border border-border bg-surface p-1">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -42,10 +42,10 @@ export function ListingTabs({ title, tabs }: { title: string; tabs: Tab[] }) {
               </button>
             ))}
           </div>
-        </div>
-        <ButtonLink href={current.href} variant="secondary">
+        <Link href={current.href} className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
           {current.hrefLabel}
-        </ButtonLink>
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
       </div>
 
       {tabs.map((tab) => (

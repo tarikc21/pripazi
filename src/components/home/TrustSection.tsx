@@ -20,8 +20,7 @@ export function TrustSection({ profile, cityName, factors, total }: Props) {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
-        <p className="text-sm font-semibold text-primary">{tr.eyebrow}</p>
-        <h2 id="povjerenje" className="mt-2 text-3xl leading-tight sm:text-4xl">
+        <h2 id="povjerenje" className="text-3xl leading-tight sm:text-4xl">
           {tr.title}
         </h2>
         <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">{tr.text}</p>
@@ -51,7 +50,7 @@ export function TrustSection({ profile, cityName, factors, total }: Props) {
 function TrustCard({ profile, cityName, factors, total }: Props) {
   const tr = t.home.trust;
   return (
-    <figure className="rounded-[28px] border border-border bg-surface p-6 shadow-float sm:p-8">
+    <figure className="rounded-card bg-surface p-6 shadow-float sm:p-8">
       <figcaption className="text-xs font-semibold text-muted">{tr.cardTitle}</figcaption>
       <div className="mt-4 flex items-center gap-5">
         <ScoreRing value={total} />

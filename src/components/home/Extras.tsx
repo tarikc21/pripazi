@@ -12,7 +12,7 @@ export function CityLinks({ cities }: { cities: City[] }) {
         <li key={c.slug}>
           <Link
             href={`/nudim?grad=${c.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
           >
             <MapPin className="size-3.5 text-primary" aria-hidden />
             {c.name}
@@ -26,7 +26,7 @@ export function CityLinks({ cities }: { cities: City[] }) {
 /** Česta pitanja (radi bez JavaScripta, <details>). */
 export function Faq() {
   return (
-    <div className="divide-y divide-border rounded-[24px] border border-border bg-surface">
+    <div className="divide-y divide-border rounded-card border border-border bg-surface">
       {t.home.faq.items.map((item) => (
         <details key={item.q} className="group px-5 sm:px-7">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-base font-semibold [&::-webkit-details-marker]:hidden">
@@ -45,7 +45,7 @@ export function FinalCta() {
   const f = t.home.finalCta;
   const icons = [LayoutGrid, PencilLine, MessageCircle];
   return (
-    <div className="grid items-center gap-10 rounded-[32px] bg-primary-deep px-6 py-12 text-on-dark sm:px-12 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:px-14">
+    <div className="grid items-center gap-10 rounded-[24px] bg-primary-deep px-6 py-12 text-on-dark sm:px-12 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:px-14">
       <div>
         <h2 className="text-3xl leading-tight sm:text-5xl">{f.title}</h2>
         <p className="mt-4 max-w-md text-lg text-on-dark-muted">{f.text}</p>

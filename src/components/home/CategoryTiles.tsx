@@ -13,7 +13,7 @@ export function CategoryTiles({ categories, images }: { categories: Category[]; 
         <li key={c.slug}>
           <Link
             href={`/${c.slug}`}
-            className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-[20px] bg-primary-deep text-on-dark sm:rounded-[24px]"
+            className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-card bg-primary-deep text-on-dark"
           >
             <Image
               src={images[c.slug]}
