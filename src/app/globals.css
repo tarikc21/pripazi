@@ -20,6 +20,9 @@
   --star: #f2b33d;
   --verified: #1f5c45;
   --verified-bg: #e6f2ec;
+  --sand: #f3ece2;
+  --accent-soft: #fbe6d4;
+  --mint: #dcebe1;
   --danger: #c2410c;
 
   /* Tekst na tamnim / zelenim površinama */
@@ -56,6 +59,9 @@
   --color-star: var(--star);
   --color-verified: var(--verified);
   --color-verified-bg: var(--verified-bg);
+  --color-sand: var(--sand);
+  --color-accent-soft: var(--accent-soft);
+  --color-mint: var(--mint);
   --color-danger: var(--danger);
   --color-on-primary: var(--on-primary);
   --color-on-dark: var(--on-dark);
