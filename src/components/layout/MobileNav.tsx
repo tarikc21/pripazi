@@ -28,7 +28,7 @@ export function MobileNav({ pathname }: { pathname: string | null }) {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                  active ? "text-primary" : "text-muted",
+                  active ? "font-semibold text-primary" : "text-muted",
                 )}
               >
                 {primary ? (
@@ -36,7 +36,9 @@ export function MobileNav({ pathname }: { pathname: string | null }) {
                     <Icon className="size-5" aria-hidden />
                   </span>
                 ) : (
-                  <Icon className="size-5" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
+                  <span className={cn("grid h-8 w-14 place-items-center rounded-full transition-colors", active && "bg-primary-tint")}>
+                    <Icon className="size-5" strokeWidth={active ? 2.25 : 1.75} aria-hidden />
+                  </span>
                 )}
                 {label}
               </Link>

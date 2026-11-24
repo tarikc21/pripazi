@@ -20,6 +20,7 @@
   --star: #f2b33d;
   --verified: #1f5c45;
   --verified-bg: #e6f2ec;
+  --primary-tint: #d8e4de;
   --danger: #c2410c;
 
   /* Tekst na tamnim / zelenim površinama */
@@ -56,6 +57,7 @@
   --color-star: var(--star);
   --color-verified: var(--verified);
   --color-verified-bg: var(--verified-bg);
+  --color-primary-tint: var(--primary-tint);
   --color-danger: var(--danger);
   --color-on-primary: var(--on-primary);
   --color-on-dark: var(--on-dark);
@@ -169,4 +171,14 @@ html {
 
 a {
   text-underline-offset: 0.2em;
+}
+
+/*
+ * Pri prelasku na novu stranicu Next poravna njen sadržaj s vrhom ekrana.
+ * Meni je ljepljiv (sticky), pa bi prvih ~80 px ostalo ispod njega;
+ * veći scroll-margin tjera skrol do samog vrha stranice.
+ */
+/* Elementi s vlastitom scroll-mt-* klasom (sidra, npr. #kako-radi) zadržavaju svoju vrijednost */
+:where(main, main *):not([class*="scroll-mt-"]) {
+  scroll-margin-top: 50vh;
 }

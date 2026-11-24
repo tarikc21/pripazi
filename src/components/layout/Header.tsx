@@ -40,7 +40,7 @@ export function Header({ pathname, account }: { pathname: string | null; account
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "inline-flex h-10 items-center rounded-full px-4 transition-colors",
-                      active ? "bg-bg-soft text-primary" : "hover:text-primary",
+                      active ? "bg-primary-tint font-semibold text-primary" : "hover:bg-bg-soft hover:text-primary",
                     )}
                   >
                     {l.label}

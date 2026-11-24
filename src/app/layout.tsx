@@ -45,7 +45,7 @@ const account = (
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="bs" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang="bs" data-scroll-behavior="smooth" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col pb-[68px] md:pb-0">
         <Suspense fallback={<Header pathname={null} account={account} />}>
           <LiveHeader account={account} />
