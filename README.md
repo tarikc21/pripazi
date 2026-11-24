@@ -6,7 +6,7 @@ Oglasnik koji spaja ljude kojima treba pomoć (čuvanje kuće, briga o roditelji
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000 (ili dvoklik na pokreni.cmd)
 npm run build
 npm run lint
 ```
