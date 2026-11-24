@@ -12,7 +12,6 @@ export const bs = {
   nav: {
     seeking: "Tražim",
     offering: "Nudim",
-    howItWorks: "Kako radi",
     login: "Prijava",
     postListing: "Objavi oglas",
     home: "Početna",

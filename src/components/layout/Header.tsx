@@ -9,13 +9,11 @@ const links = [
   { href: "/", label: t.nav.home },
   { href: "/trazim", label: t.nav.seeking },
   { href: "/nudim", label: t.nav.offering },
-  { href: "/#kako-radi", label: t.nav.howItWorks },
 ];
 
 function isActive(href: string, pathname: string | null) {
   if (!pathname) return false;
   if (href === "/") return pathname === "/";
-  if (href.startsWith("/#")) return false;
   return pathname.startsWith(href);
 }
 
