@@ -17,7 +17,7 @@ export function AuthCard({
   return (
     <div className="hero-bg">
       <Container className="flex justify-center py-10 sm:py-16">
-        <div className="w-full max-w-[460px] rounded-[28px] border border-border bg-surface p-6 shadow-float sm:p-9">
+        <div className="w-full max-w-[460px] rounded-[28px] bg-surface p-6 shadow-float sm:p-9">
           <h1 className="text-3xl">{title}</h1>
           <p className="mt-2 text-muted">{subtitle}</p>
           <div className="mt-7">{children}</div>

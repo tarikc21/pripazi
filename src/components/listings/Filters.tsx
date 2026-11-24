@@ -60,7 +60,7 @@ export function Filters({
   return (
     <div
       className={cn(
-        "rounded-[24px] border border-border bg-surface p-3 shadow-card transition-opacity sm:p-4",
+        "rounded-[24px] bg-surface p-3 shadow-card transition-opacity sm:p-4",
         pending && "opacity-70",
       )}
       aria-busy={pending}

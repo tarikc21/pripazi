@@ -197,7 +197,7 @@ export function Select({
       </button>
 
       {open && (
-        <div className="absolute top-[calc(100%+8px)] left-0 z-30 w-full min-w-[240px] origin-top animate-[dropdown-in_140ms_ease-out] rounded-2xl border border-border bg-surface p-1.5 shadow-float">
+        <div className="absolute top-[calc(100%+8px)] left-0 z-30 w-full min-w-[240px] origin-top animate-[dropdown-in_140ms_ease-out] rounded-2xl bg-surface p-1.5 shadow-float">
           {searchable && (
             <div className="relative mb-1.5">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden />

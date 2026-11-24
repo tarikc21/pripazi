@@ -50,7 +50,7 @@ async function EditListing({ params }: { params: PageProps<"/oglas/[slug]/uredi"
     <div className="hero-bg min-h-[70svh]">
       <Container className="max-w-[860px] py-10 sm:py-14">
         <h1 className="mb-6 text-3xl">{t.newListing.editTitle}</h1>
-        <div className="rounded-[28px] border border-border bg-surface p-5 shadow-card sm:p-9">
+        <div className="rounded-[28px] bg-surface p-5 shadow-card sm:p-9">
           <ListingForm userId={user.id} categories={categories} cities={cities} initial={initial} listingId={row.id} />
         </div>
       </Container>

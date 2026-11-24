@@ -176,7 +176,7 @@ export default async function ListingPage({ params }: PageProps<"/oglas/[slug]">
 
         {/* Bočna kolona: autor, poruka, sigurnost */}
         <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[24px] border border-border bg-surface p-5 shadow-card sm:p-6">
+          <div className="rounded-[24px] bg-surface p-5 shadow-card sm:p-6">
             <div className="flex items-center gap-4">
               <Avatar name={author.fullName} src={author.avatarUrl} size={56} />
               <div className="min-w-0">

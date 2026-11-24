@@ -11,7 +11,7 @@ export function ProviderCard({ provider }: { provider: ProviderSummary }) {
   const { profile, cityName, categories, priceFrom, currency, coverImage, trustScore, listingSlug, title } = provider;
   const href = listingSlug ? `/oglas/${listingSlug}` : `/profil/${profile.id}`;
   return (
-    <article className="group relative flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface transition-colors hover:border-primary/40">
+    <article className="group relative flex w-full flex-col overflow-hidden rounded-card bg-surface shadow-card transition-shadow hover:shadow-float">
       <div className="relative aspect-[4/3] overflow-hidden bg-bg-soft">
         <Image
           src={coverImage}

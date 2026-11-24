@@ -38,7 +38,7 @@ async function NewListing({ searchParams }: { searchParams: PageProps<"/oglas/no
     <div className="hero-bg min-h-[70svh]">
       <Container className="max-w-[860px] py-10 sm:py-14">
         <h1 className="sr-only">{t.newListing.title}</h1>
-        <div className="rounded-[28px] border border-border bg-surface p-5 shadow-card sm:p-9">
+        <div className="rounded-[28px] bg-surface p-5 shadow-card sm:p-9">
           <ListingForm userId={user.id} categories={categories} cities={cities} initial={{ ...initial }} />
         </div>
       </Container>

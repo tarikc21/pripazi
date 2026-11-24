@@ -340,7 +340,7 @@ export function ListingForm({ userId, categories, cities, initial, listingId }: 
 
       {/* 7. Pregled */}
       {current.key === "preview" && (
-        <div className="overflow-hidden rounded-[24px] border border-border bg-surface shadow-card">
+        <div className="overflow-hidden rounded-[24px] bg-surface shadow-card">
           {v.images[0] && (
             <div className="relative aspect-[16/9] bg-bg-soft">
               <Image src={v.images[0]} alt="" fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />

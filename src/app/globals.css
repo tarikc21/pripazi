@@ -7,10 +7,10 @@
  * Tamna tema (Faza 3): dodati `[data-theme="dark"] { ... }` s istim imenima.
  */
 :root {
-  --bg: #faf8f5;
+  --bg: #f5f2ec;
   --bg-soft: #eef3ef;
   --surface: #ffffff;
-  --border: #ece7e0;
+  --border: #ded6ca;
   --text: #1c1b19;
   --muted: #6b665e;
   --primary: #1f5c45;
@@ -37,8 +37,8 @@
 
   --hero-fade: linear-gradient(to bottom, var(--primary-deep) 0%, var(--bg-soft) 100%);
 
-  --shadow-card: 0 1px 2px rgb(28 27 25 / 0.04), 0 4px 16px rgb(28 27 25 / 0.05);
-  --shadow-float: 0 12px 40px rgb(15 46 35 / 0.22);
+  --shadow-card: 0 1px 2px rgb(28 27 25 / 0.08), 0 6px 18px -4px rgb(28 27 25 / 0.14);
+  --shadow-float: 0 2px 6px rgb(15 46 35 / 0.08), 0 18px 40px -10px rgb(15 46 35 / 0.28);
   --radius-card: 16px;
 }
 

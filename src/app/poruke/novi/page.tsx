@@ -53,7 +53,7 @@ async function NewMessage({ searchParams }: { searchParams: PageProps<"/poruke/n
     <div className="hero-bg min-h-[70svh]">
       <Container className="max-w-[720px] py-10 sm:py-14">
         <h1 className="text-3xl">{t.messages.newTitle}</h1>
-        <div className="mt-6 overflow-hidden rounded-[28px] border border-border bg-surface shadow-card">
+        <div className="mt-6 overflow-hidden rounded-[28px] bg-surface shadow-card">
           <Link href={`/oglas/${listing.slug}`} className="flex gap-4 border-b border-border p-4 hover:bg-bg-soft sm:p-5">
             <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-bg-soft">
               <Image src={cover} alt="" fill sizes="80px" className="object-cover" />

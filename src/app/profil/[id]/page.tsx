@@ -229,7 +229,7 @@ export default async function ProfilePage({ params }: PageProps<"/profil/[id]">)
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-[24px] border border-border bg-surface p-5 shadow-card sm:p-6">
+          <div className="rounded-[24px] bg-surface p-5 shadow-card sm:p-6">
             <div className="flex items-center gap-4">
               <ScoreRing value={trust.total} />
               <div>
