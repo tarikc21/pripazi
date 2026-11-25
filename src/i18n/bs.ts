@@ -486,6 +486,155 @@ export const bs = {
     rights: (year: number) => `© ${year} Pripazi. Sva prava zadržana.`,
     noPayments: "Pripazi ne učestvuje u plaćanju između korisnika.",
   },
+  /** Probni dizajn početne na /nova (skill ui-ux-pro-max) */
+  nova: {
+    meta: {
+      title: "Novi dizajn početne (proba)",
+      description: "Probni dizajn početne stranice Pripazi, za poređenje sa sadašnjom.",
+    },
+    skip: "Preskoči na sadržaj",
+    nav: {
+      label: "Glavni meni",
+      offers: "Ko nudi pomoć",
+      requests: "Ko traži pomoć",
+      how: "Kako radi",
+      safety: "Sigurnost",
+      login: "Prijava",
+      post: "Objavi oglas",
+      openMenu: "Otvori meni",
+      closeMenu: "Zatvori meni",
+      account: "Moj račun",
+      homeLink: "Pripazi, početna (novi dizajn)",
+    },
+    hero: {
+      eyebrow: "Za porodice u dijaspori i ljude u BiH",
+      title: "Mirna glava,",
+      titleLine2: "i kad si daleko od kuće",
+      text: "Pronađi provjerenu osobu u svom gradu koja će obići kuću, roditelje ili ljubimca. Dogovarate se direktno, bez provizije.",
+      searchLabel: "Pretraga oglasa",
+      modeLegend: "Šta želiš?",
+      modes: { trazim: "Trebam pomoć", nudim: "Nudim pomoć" },
+      service: "Usluga",
+      allServices: "Sve usluge",
+      city: "Grad",
+      allCities: "Svi gradovi",
+      submit: { trazim: "Pronađi pomoć", nudim: "Pogledaj oglase" },
+      facts: ["Provjeren identitet", "Samo stvarne recenzije", "Bez provizije"],
+      imageAlt: "Porodična kuća s crvenim krovom i uređenim travnjakom",
+      bottomTitle: "Povjerenje se ne kupuje.",
+      bottomTitleLine2: "Zarađuje se",
+      bottomText:
+        "Prije prve poruke vidiš ko je provjeren, kakve ocjene ima i šta su o njemu napisali ljudi koji su se stvarno dogovorili preko Pripazi.",
+    },
+    stats: {
+      label: "Pripazi u brojkama",
+      rating: "prosječna ocjena",
+      ratingNote: (reviews: string) => `${reviews} nakon stvarnih dogovora`,
+      verified: "pružalaca ima provjeren identitet",
+      verifiedNote: "Lična karta i selfie, ručno pregledani",
+      cities: "gradova u BiH",
+      citiesNote: "Lista se širi s novim oglasima",
+      commission: "provizije",
+      commissionNote: "Cijenu dogovarate direktno",
+    },
+    categories: {
+      eyebrow: "Usluge",
+      title: "S čim ti možemo pomoći",
+      subtitle: "Četiri stvari koje je najteže srediti izdaleka.",
+      offers: (n: number) =>
+        n % 10 === 1 && n % 100 !== 11
+          ? `${n} ponuda`
+          : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
+            ? `${n} ponude`
+            : `${n} ponuda`,
+      noOffers: "Budi prvi u ovoj kategoriji",
+      browse: "Pogledaj ponude",
+      notMedical: "Nije medicinska njega",
+    },
+    trust: {
+      eyebrow: "Sigurnost",
+      cardTitle: "Ovako izgleda provjeren profil",
+      scoreLabel: "Trust Score",
+      of100: "od 100",
+      points: (p: number, max: number) => `${p} od ${max} bodova`,
+      viewProfile: "Pogledaj profil",
+      example: "Primjer profila: prikazan dok ne stignu pravi korisnici.",
+    },
+    providers: {
+      eyebrow: "Nude pomoć",
+      title: "Provjereni ljudi koji nude pomoć",
+      subtitle: "Najpouzdaniji po Trust Score-u, iz cijele BiH.",
+      all: "Svi koji nude pomoć",
+    },
+    requests: {
+      eyebrow: "Traže pomoć",
+      title: "Ko trenutno traži pomoć",
+      subtitle: "Ljudi iz dijaspore i BiH kojima treba neko od povjerenja.",
+      all: "Svi oglasi",
+      offerCta: "Nudiš pomoć? Objavi ponudu",
+    },
+    how: {
+      eyebrow: "Kako radi",
+      title: "Jednostavno, s obje strane",
+      subtitle: "Isti koraci i ista pravila, bilo da tražiš ili nudiš pomoć.",
+      seek: {
+        title: "Ako trebaš pomoć",
+        steps: [
+          { title: "Pretraži ili objavi oglas", text: "Pogledaj ko nudi pomoć u tvom gradu ili napiši šta ti treba. Objava je besplatna." },
+          { title: "Dopisuj se preko Pripazi", text: "Telefon i adresa ostaju privatni dok ti ne odlučiš. Sve ostaje zabilježeno u porukama." },
+          { title: "Dogovorite se i ocijenite", text: "Cijenu i termine dogovarate direktno. Nakon posla obje strane ostave recenziju." },
+        ],
+        cta: "Objavi šta ti treba",
+      },
+      offer: {
+        title: "Ako nudiš pomoć",
+        steps: [
+          { title: "Popuni profil", text: "Dodaj sliku, opis i usluge koje nudiš. Provjera identiteta donosi bedž „Provjeren”." },
+          { title: "Objavi ponudu ili se javi", text: "Napiši šta nudiš i okvirnu cijenu, ili odgovori ljudima koji traže pomoć u tvom gradu." },
+          { title: "Gradi povjerenje", text: "Svaka dobra recenzija podiže tvoj Trust Score, pa te ljudi lakše pronađu." },
+        ],
+        cta: "Ponudi uslugu",
+      },
+    },
+    reviews: {
+      eyebrow: "Recenzije",
+      title: "Šta kažu ljudi koji su našli pomoć",
+      description: "Recenziju može ostaviti samo neko ko se stvarno dogovorio preko Pripazi.",
+      label: "Recenzije korisnika",
+      prev: "Prethodne recenzije",
+      next: "Sljedeće recenzije",
+      read: (name: string) => `Pročitaj recenziju: ${name}`,
+      hide: (name: string) => `Sakrij recenziju: ${name}`,
+      rating: (r: number) => `Ocjena ${r} od 5`,
+      about: "Recenzija za",
+      example: "Primjer recenzija: prikazane dok ne stignu pravi korisnici.",
+    },
+    faq: {
+      text: "Kratki odgovori na ono što ljudi najčešće pitaju prije prvog dogovora.",
+    },
+    finalCta: {
+      title: "Kreni danas. Objava je besplatna",
+      seek: {
+        title: "Trebaš nekoga u BiH?",
+        text: "Objavi šta ti treba i ljudi iz tog grada će ti se javiti porukom.",
+        primary: "Objavi oglas",
+        secondary: "Pregledaj ponude",
+      },
+      offer: {
+        title: "Možeš pomoći u svom gradu?",
+        text: "Napravi ponudu i pronađi ljude kojima treba neko od povjerenja.",
+        primary: "Ponudi uslugu",
+        secondary: "Pogledaj ko traži",
+      },
+    },
+    footer: {
+      listings: "Oglasi",
+      account: "Račun",
+      register: "Registracija",
+      draft: "Probni dizajn početne",
+      compare: "Uporedi sa sadašnjom početnom",
+    },
+  },
 } as const;
 
 export type Dictionary = typeof bs;
