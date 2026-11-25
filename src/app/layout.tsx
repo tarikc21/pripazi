@@ -6,7 +6,7 @@ import { t } from "@/i18n";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
-import { LiveFooter, LiveHeader, LiveMobileNav } from "@/components/layout/LiveNav";
+import { LiveHeader, LiveMobileNav } from "@/components/layout/LiveNav";
 import { AccountMenu, LoginLink } from "@/components/layout/Account";
 import { siteUrl } from "@/lib/site";
 
@@ -46,17 +46,12 @@ const account = (
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="bs" data-scroll-behavior="smooth" className={`${jakarta.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col pb-[68px] md:pb-0">
         <Suspense fallback={<Header pathname={null} account={account} />}>
           <LiveHeader account={account} />
         </Suspense>
         <main className="flex-1">{children}</main>
-        {/* /nova (probni dizajn) ima vlastiti footer; ostale stranice dobijaju stari */}
-        <Suspense fallback={<Footer />}>
-          <LiveFooter>
-            <Footer />
-          </LiveFooter>
-        </Suspense>
+        <Footer />
         <Suspense fallback={<MobileNav pathname={null} />}>
           <LiveMobileNav />
         </Suspense>
