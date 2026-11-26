@@ -19,7 +19,14 @@ async function Login({ searchParams }: { searchParams: PageProps<"/prijava">["se
   // Već prijavljen → pravo tamo kuda je krenuo
   if (await getCurrentUser()) redirect(next);
   const greska = typeof sp.greska === "string" ? sp.greska : undefined;
-  const initialError = greska === "link" ? t.auth.errors.linkInvalid : greska ? t.auth.errors.generic : undefined;
+  const initialError =
+    greska === "link"
+      ? t.auth.errors.linkInvalid
+      : greska === "google"
+        ? t.auth.errors.google
+        : greska
+          ? t.auth.errors.generic
+          : undefined;
   const registerHref = next === "/racun" ? "/registracija" : `/registracija?next=${encodeURIComponent(next)}`;
   return (
     <AuthCard

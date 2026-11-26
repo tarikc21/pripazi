@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ChevronLeft, ExternalLink } from "lucide-react";
+import { ChevronLeft, ExternalLink, Sparkles } from "lucide-react";
 import { t } from "@/i18n";
-import { getCurrentUser, getOwnProfile } from "@/lib/auth";
+import { getCurrentUser, getOwnProfile, safeNext } from "@/lib/auth";
 import { getCities } from "@/lib/data";
 import { abroadCountries, countryNames } from "@/lib/format";
 import { Container } from "@/components/ui/Layout";
@@ -18,11 +18,14 @@ export const metadata: Metadata = {
 
 const P = t.profileEdit;
 
-async function EditProfile() {
+async function EditProfile({ searchParams }: { searchParams: PageProps<"/racun/profil">["searchParams"] }) {
   const user = await getCurrentUser();
   if (!user) redirect("/prijava?next=/racun/profil");
-  const [profile, allCities] = await Promise.all([getOwnProfile(user.id), getCities()]);
+  const [profile, allCities, sp] = await Promise.all([getOwnProfile(user.id), getCities(), searchParams]);
   if (!profile) redirect("/prijava?next=/racun/profil");
+  // Prva prijava preko Googlea (auth/callback): pozdrav, a nakon snimanja nazad tamo kuda je korisnik krenuo
+  const welcome = sp.dobrodoslica === "1";
+  const next = typeof sp.next === "string" ? safeNext(sp.next) : undefined;
 
   const cities = allCities.map((c) => ({ value: c.slug, label: c.name }));
   const countries = abroadCountries
@@ -49,8 +52,18 @@ async function EditProfile() {
             <ExternalLink className="size-4" aria-hidden />
           </Link>
         </div>
+        {welcome && (
+          <div role="status" className="mb-6 flex gap-3 rounded-card bg-verified-bg p-5">
+            <Sparkles className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+            <div>
+              <p className="font-semibold text-primary">{P.welcomeTitle}</p>
+              <p className="mt-1 text-sm leading-relaxed">{P.welcomeText}</p>
+            </div>
+          </div>
+        )}
         <div className="rounded-card bg-surface p-5 shadow-card sm:p-8">
           <ProfileForm
+            next={next}
             userId={user.id}
             cities={cities}
             countries={countries}
@@ -72,10 +85,10 @@ async function EditProfile() {
   );
 }
 
-export default function EditProfilePage() {
+export default function EditProfilePage({ searchParams }: PageProps<"/racun/profil">) {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <EditProfile />
+      <EditProfile searchParams={searchParams} />
     </Suspense>
   );
 }

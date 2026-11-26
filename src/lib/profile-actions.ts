@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { refresh, updateTag } from "next/cache";
 import { t } from "@/i18n";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, safeNext } from "@/lib/auth";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { SUPABASE_URL } from "@/lib/supabase/env";
 import { cities } from "@/lib/data/cities";
@@ -20,8 +20,11 @@ const E = t.profileEdit.errors;
 const ctx = { cities: cities.map((c) => c.slug), countries: abroadCountries };
 const avatarPrefix = (userId: string) => `${SUPABASE_URL}/storage/v1/object/public/avatari/${userId}/`;
 
-/** Snimi vlastiti profil. RLS dozvoljava izmjenu samo vlastitog reda i samo ovih kolona. */
-export async function saveProfileAction(raw: ProfileInput): Promise<ProfileSaveResult> {
+/**
+ * Snimi vlastiti profil. RLS dozvoljava izmjenu samo vlastitog reda i samo ovih kolona.
+ * `next`: kuda nakon snimanja (npr. nakon prve Google prijave), inače „Moj račun” s potvrdom.
+ */
+export async function saveProfileAction(raw: ProfileInput, next?: string): Promise<ProfileSaveResult> {
   const user = await getCurrentUser();
   if (!user) return { error: E.notLoggedIn };
 
@@ -68,5 +71,6 @@ export async function saveProfileAction(raw: ProfileInput): Promise<ProfileSaveR
 
   updateTag(DATA_TAG);
   refresh();
-  redirect("/racun?poruka=profil");
+  const target = safeNext(next);
+  redirect(target === "/racun" ? "/racun?poruka=profil" : target);
 }

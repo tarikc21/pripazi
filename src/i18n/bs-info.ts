@@ -201,7 +201,7 @@ const privacy: LegalDocument = {
             "**Poruke i dogovori:** sadržaj poruka, vrijeme slanja i čitanja te potvrda dogovora.",
             "**Recenzije:** ocjena, tekst i odgovor na recenziju.",
             "**Kontakt forma:** ime, email, tema i poruka koju nam pošalješ.",
-            "**Prijava preko Googlea:** ako je koristiš, od Googlea dobijamo ime, email i profilnu sliku.",
+            "**Prijava preko Googlea:** ako je koristiš, od Googlea dobijamo ime, email i profilnu sliku. Javno prikazujemo samo ime i prvo slovo prezimena, a Google profilnu sliku ne koristimo.",
             "**Verifikacija:** ako zatražiš bedž „Provjeren”, sliku lične karte i selfie s ličnom kartom. Slike pregleda administrator i brišu se nakon pregleda.",
             "**Tehnički podaci:** IP adresa, vrsta preglednika i vrijeme pristupa, koje serveri bilježe radi sigurnosti i otklanjanja grešaka.",
           ],

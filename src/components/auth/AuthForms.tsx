@@ -1,10 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
 import { AlertCircle, Eye, EyeOff, Globe2, Loader2, MailCheck, MapPin } from "lucide-react";
 import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
-import { signInAction, signInWithGoogleAction, signUpAction, type AuthState } from "@/lib/auth-actions";
+import {
+  requestPasswordResetAction,
+  signInAction,
+  signInWithGoogleAction,
+  signUpAction,
+  updatePasswordAction,
+  type AuthState,
+} from "@/lib/auth-actions";
 import { Select } from "@/components/ui/Select";
 import { ButtonLink } from "@/components/ui/Button";
 import { RichText } from "@/components/info/RichText";
@@ -26,11 +34,11 @@ function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: str
   );
 }
 
-function PasswordInput({ id, autoComplete }: { id: string; autoComplete: string }) {
+function PasswordInput({ id, autoComplete, name = "password" }: { id: string; autoComplete: string; name?: string }) {
   const [show, setShow] = useState(false);
   return (
     <div className="relative">
-      <input id={id} name="password" type={show ? "text" : "password"} autoComplete={autoComplete} required minLength={8} className={cn(inputCls, "pr-12")} />
+      <input id={id} name={name} type={show ? "text" : "password"} autoComplete={autoComplete} required minLength={8} className={cn(inputCls, "pr-12")} />
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
@@ -109,7 +117,61 @@ export function LoginForm({ next, initialError }: { next: string; initialError?:
       <Field label={F.password} htmlFor="password">
         <PasswordInput id="password" autoComplete="current-password" />
       </Field>
+      <p className="-mt-2 text-right">
+        <Link href="/zaboravljena-lozinka" className="inline-flex min-h-10 items-center text-sm font-semibold text-primary hover:underline">
+          {t.auth.login.forgot}
+        </Link>
+      </p>
       <SubmitButton pending={pending}>{t.auth.login.submit}</SubmitButton>
+    </form>
+  );
+}
+
+/** „Zaboravljena lozinka”: šalje link za novu lozinku na email. */
+export function ForgotPasswordForm({ initialError }: { initialError?: string }) {
+  const [state, action, pending] = useActionState<AuthState, FormData>(requestPasswordResetAction, { error: initialError });
+  const R = t.auth.forgot;
+
+  if (state.sentTo) {
+    return (
+      <div className="text-center" role="status">
+        <span className="mx-auto grid size-16 place-items-center rounded-full bg-verified-bg text-primary">
+          <MailCheck className="size-7" aria-hidden />
+        </span>
+        <h2 className="mt-5 text-2xl">{R.sentTitle}</h2>
+        <p className="mt-3 text-muted">{R.sentText(state.sentTo)}</p>
+        <p className="mt-2 text-sm text-muted">{t.auth.checkEmail.hint}</p>
+      </div>
+    );
+  }
+
+  return (
+    <form action={action} className="space-y-4" noValidate>
+      <ErrorBox message={state.error} />
+      <Field label={F.email} htmlFor="email">
+        <input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email} placeholder={F.emailPlaceholder} className={inputCls} />
+      </Field>
+      <SubmitButton pending={pending}>{R.submit}</SubmitButton>
+    </form>
+  );
+}
+
+/** Nova lozinka (nakon linka iz emaila ili iz „Moj račun”). */
+export function NewPasswordForm({ email }: { email: string }) {
+  const [state, action, pending] = useActionState<AuthState, FormData>(updatePasswordAction, {});
+  const N = t.auth.newPassword;
+  return (
+    <form action={action} className="space-y-4" noValidate>
+      {/* Da menadžer lozinki zna za koji račun pamti novu lozinku */}
+      <input type="text" name="username" autoComplete="username" value={email} readOnly hidden />
+      <ErrorBox message={state.error} />
+      <Field label={N.password} htmlFor="password" hint={F.passwordHint}>
+        <PasswordInput id="password" autoComplete="new-password" />
+      </Field>
+      <Field label={N.confirm} htmlFor="confirm">
+        <PasswordInput id="confirm" name="confirm" autoComplete="new-password" />
+      </Field>
+      <SubmitButton pending={pending}>{N.submit}</SubmitButton>
     </form>
   );
 }

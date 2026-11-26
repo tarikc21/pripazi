@@ -2,7 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { BadgeCheck, CheckCircle2, ChevronRight, ClipboardList, LogOut, MessageCircle, Pencil, Plus, Sparkles, Star, UserRound } from "lucide-react";
+import {
+  BadgeCheck,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardList,
+  KeyRound,
+  LogOut,
+  MessageCircle,
+  Pencil,
+  Plus,
+  Sparkles,
+  Star,
+  UserRound,
+} from "lucide-react";
 import { t } from "@/i18n";
 import { getCurrentUser, getOwnProfile } from "@/lib/auth";
 import { signOutAction } from "@/lib/auth-actions";
@@ -37,6 +50,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
     { href: "/racun/verifikacija", label: A.verification, Icon: BadgeCheck, soon: true },
     { href: "/racun/recenzije", label: A.reviews, Icon: Star, soon: false },
     { href: `/profil/${user.id}`, label: A.profile, Icon: UserRound, soon: false },
+    { href: "/nova-lozinka", label: A.changePassword, Icon: KeyRound, soon: false },
   ];
 
   return (
@@ -44,7 +58,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
       <div className="hero-bg border-b border-border">
         <Container className="pt-8 pb-10">
           <Suspense fallback={null}>
-            <Flash param="poruka" messages={{ profil: A.profileSaved }} />
+            <Flash param="poruka" messages={{ profil: A.profileSaved, lozinka: A.passwordSaved }} />
           </Suspense>
           {justConfirmed && (
             <p role="status" className="mb-6 flex items-center gap-2 rounded-2xl bg-verified-bg p-4 text-sm font-semibold text-verified">

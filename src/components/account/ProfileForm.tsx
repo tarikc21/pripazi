@@ -45,10 +45,12 @@ interface Props {
   initial: ProfileInput;
   cities: { value: string; label: string }[];
   countries: { value: string; label: string }[];
+  /** Kuda nakon snimanja (npr. nakon prve Google prijave); inače „Moj račun” */
+  next?: string;
 }
 
 /** Uređivanje vlastitog profila (PLAN.md 5.7). */
-export function ProfileForm({ userId, initial, cities, countries }: Props) {
+export function ProfileForm({ userId, initial, cities, countries, next }: Props) {
   const [v, setV] = useState<ProfileInput>(initial);
   const [errors, setErrors] = useState<Partial<Record<ProfileField, string>>>({});
   const [serverError, setServerError] = useState<string | null>(null);
@@ -74,7 +76,7 @@ export function ProfileForm({ userId, initial, cities, countries }: Props) {
       return;
     }
     startTransition(async () => {
-      const res = await saveProfileAction(v);
+      const res = await saveProfileAction(v, next);
       if (res?.fieldErrors) setErrors(res.fieldErrors);
       if (res?.error) setServerError(res.error);
     });

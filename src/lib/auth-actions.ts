@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { refresh, updateTag } from "next/cache";
 import { DATA_TAG } from "@/lib/data/tags";
 import { t } from "@/i18n";
@@ -36,6 +37,18 @@ function message(err: { code?: string; message: string; status?: number }): stri
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Adresa za povratak iz emaila i s Google prijave.
+ * Produkcija: uvijek fiksna adresa stranice. Dev: adresa koju je browser otvorio,
+ * da radi i s telefona na Wi-Fi mreži (npr. http://192.168.0.18:3000).
+ * Supabase je prihvata samo ako je na listi Redirect URLs (Authentication → URL Configuration).
+ */
+async function appOrigin(): Promise<string> {
+  if (process.env.NODE_ENV === "production") return siteUrl;
+  const host = (await headers()).get("host");
+  return host ? `http://${host}` : siteUrl;
+}
+
 export async function signUpAction(_prev: AuthState, fd: FormData): Promise<AuthState> {
   const values = {
     fullName: str(fd, "fullName"),
@@ -69,7 +82,7 @@ export async function signUpAction(_prev: AuthState, fd: FormData): Promise<Auth
         city: inBih ? values.city : null,
         country: inBih ? "BA" : values.country,
       },
-      emailRedirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent(next)}`,
+      emailRedirectTo: `${await appOrigin()}/auth/callback?next=${encodeURIComponent(next)}`,
     },
   });
   if (error) return { error: message(error), values };
@@ -103,10 +116,46 @@ export async function signInWithGoogleAction(fd: FormData): Promise<void> {
   const supabase = await createServerSupabase();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
-    options: { redirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent(next)}` },
+    options: {
+      redirectTo: `${await appOrigin()}/auth/callback?vrsta=google&next=${encodeURIComponent(next)}`,
+      // Uvijek ponudi izbor Google računa (npr. kad ih je više na istom računaru)
+      queryParams: { prompt: "select_account" },
+    },
   });
   if (error || !data.url) redirect(`/prijava?greska=google&next=${encodeURIComponent(next)}`);
   redirect(data.url);
+}
+
+/** Link za novu lozinku. Ne otkriva da li račun s tim emailom postoji. */
+export async function requestPasswordResetAction(_prev: AuthState, fd: FormData): Promise<AuthState> {
+  const values = { email: str(fd, "email").toLowerCase() };
+  if (!EMAIL_RE.test(values.email)) return { error: E.invalidEmail, values };
+
+  const supabase = await createServerSupabase();
+  const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
+    redirectTo: `${await appOrigin()}/auth/callback?vrsta=lozinka`,
+  });
+  if (error) return { error: message(error), values };
+  return { sentTo: values.email };
+}
+
+/** Nova lozinka za prijavljenog korisnika (nakon linka iz emaila ili iz „Moj račun”). */
+export async function updatePasswordAction(_prev: AuthState, fd: FormData): Promise<AuthState> {
+  const password = String(fd.get("password") ?? "");
+  const confirm = String(fd.get("confirm") ?? "");
+  if (password.length < 8) return { error: E.weakPassword };
+  if (password !== confirm) return { error: E.passwordMismatch };
+
+  const supabase = await createServerSupabase();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    if (error.code === "same_password") return { error: E.samePassword };
+    if (error.code === "reauthentication_needed") return { error: E.reauthenticate };
+    if (error.code === "session_not_found" || error.status === 401) return { error: E.resetLinkInvalid };
+    return { error: message(error) };
+  }
+  refresh();
+  redirect("/racun?poruka=lozinka");
 }
 
 export async function signOutAction(): Promise<void> {
