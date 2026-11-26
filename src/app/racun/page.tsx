@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { BadgeCheck, CheckCircle2, ChevronRight, ClipboardList, LogOut, MessageCircle, Plus, Star, UserRound } from "lucide-react";
+import { BadgeCheck, CheckCircle2, ChevronRight, ClipboardList, LogOut, MessageCircle, Pencil, Plus, Sparkles, Star, UserRound } from "lucide-react";
 import { t } from "@/i18n";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, getOwnProfile } from "@/lib/auth";
 import { signOutAction } from "@/lib/auth-actions";
 import { cityName } from "@/lib/data/cities";
 import { countryNames } from "@/lib/format";
@@ -12,6 +12,7 @@ import { Container } from "@/components/ui/Layout";
 import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageSkeleton } from "@/components/ui/PageParts";
+import { Flash } from "@/components/ui/Flash";
 
 export const metadata: Metadata = {
   title: t.account.title,
@@ -25,9 +26,12 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
   if (!user) redirect("/prijava?next=/racun");
   const sp = await searchParams;
   const justConfirmed = sp.potvrdjeno === "1";
+  const own = await getOwnProfile(user.id);
+  const incomplete = !own?.avatarUrl || !own?.bio.trim();
   const location = user.country === "BA" ? cityName(user.city) || countryNames.BA : countryNames[user.country] ?? user.country;
 
   const links = [
+    { href: "/racun/profil", label: A.editProfile, Icon: Pencil, soon: false },
     { href: "/racun/oglasi", label: A.myListings, Icon: ClipboardList, soon: false },
     { href: "/poruke", label: A.messages, Icon: MessageCircle, soon: false },
     { href: "/racun/verifikacija", label: A.verification, Icon: BadgeCheck, soon: true },
@@ -39,6 +43,9 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
     <>
       <div className="hero-bg border-b border-border">
         <Container className="pt-8 pb-10">
+          <Suspense fallback={null}>
+            <Flash param="poruka" messages={{ profil: A.profileSaved }} />
+          </Suspense>
           {justConfirmed && (
             <p role="status" className="mb-6 flex items-center gap-2 rounded-2xl bg-verified-bg p-4 text-sm font-semibold text-verified">
               <CheckCircle2 className="size-5" aria-hidden />
@@ -82,6 +89,21 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
         </ul>
 
         <aside className="space-y-4">
+          {incomplete && (
+            <div className="rounded-card bg-primary-deep p-5 text-on-dark">
+              <p className="flex items-center gap-2 font-semibold">
+                <Sparkles className="size-5 text-accent" aria-hidden />
+                {A.completeTitle}
+              </p>
+              <p className="mt-2 text-sm text-on-dark-muted">{A.completeText}</p>
+              <Link
+                href="/racun/profil"
+                className="mt-4 inline-flex h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text transition-colors hover:bg-bg-soft"
+              >
+                {A.completeCta}
+              </Link>
+            </div>
+          )}
           <dl className="space-y-3 rounded-[24px] border border-border bg-surface p-5 text-sm">
             <div>
               <dt className="text-muted">{A.email}</dt>
