@@ -5,6 +5,7 @@ import { Camera, Loader2, Trash2 } from "lucide-react";
 import { t } from "@/i18n";
 import { PROFILE_RULES } from "@/lib/profile-rules";
 import { createBrowserSupabase } from "@/lib/supabase/client";
+import { randomId } from "@/lib/random-id";
 import { Avatar } from "@/components/ui/Avatar";
 
 const P = t.profileEdit;
@@ -45,7 +46,7 @@ export function AvatarUploader({ userId, name, value, onChange }: Props) {
     try {
       const blob = await squareWebp(file);
       const supabase = createBrowserSupabase();
-      const path = `${userId}/${crypto.randomUUID()}.webp`;
+      const path = `${userId}/${randomId()}.webp`;
       const { error: upErr } = await supabase.storage
         .from("avatari")
         .upload(path, blob, { contentType: "image/webp", cacheControl: "31536000" });

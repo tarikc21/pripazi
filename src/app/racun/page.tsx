@@ -12,12 +12,14 @@ import {
   MessageCircle,
   Pencil,
   Plus,
+  ShieldCheck,
   Sparkles,
   Star,
   UserRound,
 } from "lucide-react";
 import { t } from "@/i18n";
 import { getCurrentUser, getOwnProfile } from "@/lib/auth";
+import { isAdmin } from "@/lib/admin";
 import { signOutAction } from "@/lib/auth-actions";
 import { cityName } from "@/lib/data/cities";
 import { countryNames } from "@/lib/format";
@@ -39,7 +41,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
   if (!user) redirect("/prijava?next=/racun");
   const sp = await searchParams;
   const justConfirmed = sp.potvrdjeno === "1";
-  const own = await getOwnProfile(user.id);
+  const [own, admin] = await Promise.all([getOwnProfile(user.id), isAdmin()]);
   const incomplete = !own?.avatarUrl || !own?.bio.trim();
   const location = user.country === "BA" ? cityName(user.city) || countryNames.BA : countryNames[user.country] ?? user.country;
 
@@ -47,10 +49,11 @@ async function Account({ searchParams }: { searchParams: PageProps<"/racun">["se
     { href: "/racun/profil", label: A.editProfile, Icon: Pencil, soon: false },
     { href: "/racun/oglasi", label: A.myListings, Icon: ClipboardList, soon: false },
     { href: "/poruke", label: A.messages, Icon: MessageCircle, soon: false },
-    { href: "/racun/verifikacija", label: A.verification, Icon: BadgeCheck, soon: true },
+    { href: "/racun/verifikacija", label: A.verification, Icon: BadgeCheck, soon: false },
     { href: "/racun/recenzije", label: A.reviews, Icon: Star, soon: false },
     { href: `/profil/${user.id}`, label: A.profile, Icon: UserRound, soon: false },
     { href: "/nova-lozinka", label: A.changePassword, Icon: KeyRound, soon: false },
+    ...(admin ? [{ href: "/admin", label: t.admin.open, Icon: ShieldCheck, soon: false }] : []),
   ];
 
   return (

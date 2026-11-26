@@ -692,6 +692,11 @@ export type Database = {
       }
     }
     Functions: {
+      admin_review_verification: {
+        Args: { p_approve: boolean; p_note: string; p_request_id: number }
+        Returns: undefined
+      }
+      am_i_admin: { Args: never; Returns: boolean }
       get_my_phone: { Args: never; Returns: string }
     }
     Enums: {

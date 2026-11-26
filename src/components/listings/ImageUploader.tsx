@@ -7,6 +7,7 @@ import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
 import { LISTING_RULES } from "@/lib/listing-rules";
 import { createBrowserSupabase } from "@/lib/supabase/client";
+import { randomId } from "@/lib/random-id";
 
 const I = t.newListing.images;
 
@@ -56,7 +57,7 @@ export function ImageUploader({ userId, images, onChange }: Props) {
     for (const f of list) {
       const blob = await shrink(f);
       const ext = blob.type === "image/webp" ? "webp" : f.type.split("/")[1];
-      const path = `${userId}/${crypto.randomUUID()}.${ext}`;
+      const path = `${userId}/${randomId()}.${ext}`;
       const { error: upErr } = await supabase.storage.from("oglasi").upload(path, blob, { contentType: blob.type, cacheControl: "31536000" });
       if (upErr) {
         setError(I.failed);
