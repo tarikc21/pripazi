@@ -60,3 +60,17 @@ export function formatDate(iso: string): string {
   const d = new Date(iso);
   return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}.`;
 }
+
+const dateTimeFmt = new Intl.DateTimeFormat("bs-BA", {
+  timeZone: "Europe/Sarajevo",
+  day: "numeric",
+  month: "numeric",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+/** „27. 11. 2026. 14:30" po vremenu u BiH (isto na serveru i u browseru, bez razlike pri hidrataciji). */
+export function formatDateTime(iso: string | Date): string {
+  return dateTimeFmt.format(typeof iso === "string" ? new Date(iso) : iso);
+}

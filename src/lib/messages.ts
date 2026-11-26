@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { reviewOpensAt } from "@/lib/review-rules";
 
 /** Poruke čitamo kao prijavljeni korisnik (RLS: samo učesnici razgovora). Ne kešira se. */
 
@@ -82,7 +83,7 @@ export async function getConversation(id: number, me: string) {
   if (!c || (c.user_a !== me && c.user_b !== me)) return null;
 
   const otherId = c.user_a === me ? c.user_b : c.user_a;
-  const [{ data: msgs }, people] = await Promise.all([
+  const [{ data: msgs }, people, { data: revs }] = await Promise.all([
     supabase
       .from("messages")
       .select("id, sender_id, body, created_at, read_at")
@@ -90,6 +91,7 @@ export async function getConversation(id: number, me: string) {
       .order("created_at", { ascending: true })
       .limit(500),
     profilesById([otherId]),
+    supabase.from("reviews").select("reviewer_id, rating").eq("conversation_id", id),
   ]);
   const listing = Array.isArray(c.listing) ? c.listing[0] : c.listing;
   return {
@@ -98,6 +100,12 @@ export async function getConversation(id: number, me: string) {
     other: people.get(otherId) ?? unknownUser(otherId),
     listing: listing && listing.status === "aktivan" ? { slug: listing.slug, title: listing.title } : null,
     deal: { a: c.a_confirmed_deal, b: c.b_confirmed_deal, confirmedAt: c.deal_confirmed_at },
+    /** Recenzije iz ovog razgovora: moja (ako postoji) i da li je druga strana već ocijenila */
+    myReviewRating: (revs ?? []).find((r) => r.reviewer_id === me)?.rating ?? null,
+    otherReviewed: (revs ?? []).some((r) => r.reviewer_id === otherId),
+    /** Od kada se smije ostaviti recenzija, i da li je to vrijeme već prošlo (računa se pri zahtjevu) */
+    reviewOpensAt: c.deal_confirmed_at ? reviewOpensAt(c.deal_confirmed_at).toISOString() : null,
+    reviewOpen: c.deal_confirmed_at ? reviewOpensAt(c.deal_confirmed_at).getTime() <= Date.now() : false,
     messages: (msgs ?? []).map(
       (m): ChatMessage => ({ id: m.id, senderId: m.sender_id, body: m.body, createdAt: m.created_at, readAt: m.read_at }),
     ),
