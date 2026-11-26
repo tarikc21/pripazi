@@ -249,7 +249,7 @@ export default async function ProfilePage({ params }: PageProps<"/profil/[id]">)
           </div>
 
           <Link
-            href={`/prijava?next=${encodeURIComponent(`/profil/${id}`)}`}
+            href={`/kontakt?tema=prijava&stranica=${encodeURIComponent(`/profil/${id}`)}`}
             className="inline-flex items-center gap-1.5 px-2 text-sm font-semibold text-danger hover:underline"
           >
             <FlagIcon className="size-4" aria-hidden />

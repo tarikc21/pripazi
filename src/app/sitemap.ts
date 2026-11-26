@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllListingSlugs, getAllProfileIds, getCategories, getCities } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
-/** sitemap.xml: početna, liste, oglasi, profili i sve SEO stranice usluga i gradova. */
+/** sitemap.xml: početna, liste, oglasi, profili, sve SEO stranice usluga i gradova i stranice iz footera. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [slugs, profileIds, categories, cities] = await Promise.all([
     getAllListingSlugs(),
@@ -21,5 +21,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
     ...slugs.map((s) => ({ url: url(`/oglas/${s}`), changeFrequency: "weekly" as const, priority: 0.6 })),
     ...profileIds.map((id) => ({ url: url(`/profil/${id}`), changeFrequency: "weekly" as const, priority: 0.5 })),
+    // Stranice iz footera
+    { url: url("/savjeti-za-sigurnost"), changeFrequency: "monthly", priority: 0.5 },
+    { url: url("/o-nama"), changeFrequency: "monthly", priority: 0.4 },
+    { url: url("/kontakt"), changeFrequency: "yearly", priority: 0.3 },
+    { url: url("/pravila"), changeFrequency: "yearly", priority: 0.2 },
+    { url: url("/privatnost"), changeFrequency: "yearly", priority: 0.2 },
   ];
 }

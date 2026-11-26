@@ -87,6 +87,57 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          handled_at: string | null
+          id: number
+          message: string
+          name: string
+          page_path: string | null
+          topic: Database["public"]["Enums"]["contact_topic"]
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          handled_at?: string | null
+          id?: number
+          message: string
+          name: string
+          page_path?: string | null
+          topic: Database["public"]["Enums"]["contact_topic"]
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          handled_at?: string | null
+          id?: number
+          message?: string
+          name?: string
+          page_path?: string | null
+          topic?: Database["public"]["Enums"]["contact_topic"]
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_messages_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_messages_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           a_confirmed_deal: boolean
@@ -644,6 +695,13 @@ export type Database = {
       get_my_phone: { Args: never; Returns: string }
     }
     Enums: {
+      contact_topic:
+        | "pitanje"
+        | "racun"
+        | "prijava"
+        | "privatnost"
+        | "saradnja"
+        | "ostalo"
       currency: "KM" | "EUR"
       frequency: "jednom" | "sedmicno" | "mjesecno" | "po_dogovoru"
       listing_status: "aktivan" | "pauziran" | "obrisan"
@@ -781,6 +839,14 @@ export const Constants = {
   },
   public: {
     Enums: {
+      contact_topic: [
+        "pitanje",
+        "racun",
+        "prijava",
+        "privatnost",
+        "saradnja",
+        "ostalo",
+      ],
       currency: ["KM", "EUR"],
       frequency: ["jednom", "sedmicno", "mjesecno", "po_dogovoru"],
       listing_status: ["aktivan", "pauziran", "obrisan"],

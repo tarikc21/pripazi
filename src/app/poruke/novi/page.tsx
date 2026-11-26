@@ -14,6 +14,7 @@ import { Rating, VerifiedBadge } from "@/components/ui/Badges";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageSkeleton } from "@/components/ui/PageParts";
 import { FirstMessageForm } from "@/components/messages/FirstMessageForm";
+import { RichText } from "@/components/info/RichText";
 
 export const metadata: Metadata = { title: t.messages.newTitle, robots: { index: false } };
 
@@ -79,7 +80,9 @@ async function NewMessage({ searchParams }: { searchParams: PageProps<"/poruke/n
             <FirstMessageForm slug={listing.slug} ownerName={owner.fullName.split(" ")[0]} />
             <p className="flex items-start gap-2 rounded-2xl bg-bg-soft p-3 text-xs text-muted">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-              {t.messages.safety}
+              <span>
+                <RichText text={t.messages.safety} />
+              </span>
             </p>
           </div>
         </div>

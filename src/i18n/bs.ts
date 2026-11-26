@@ -1,7 +1,10 @@
 /**
  * Svi tekstovi stranice na bosanskom.
  * Za njemački/engleski (Faza 3) napraviti de.ts / en.ts s istim oblikom (tip `Dictionary`).
+ * Duži tekstovi stranica iz footera su u bs-info.ts (t.info).
  */
+import { bsInfo } from "./bs-info";
+
 export const bs = {
   meta: {
     siteName: "Pripazi",
@@ -221,6 +224,7 @@ export const bs = {
       "Ne plaćajte unaprijed nekome koga ne poznajete.",
       "Dopisujte se preko Pripazi da sve ostane zabilježeno.",
     ],
+    safetyMore: "Svi savjeti za sigurnost",
     example: "Primjer oglasa: prikazan dok ne stignu pravi korisnici.",
   },
   profilePage: {
@@ -291,7 +295,7 @@ export const bs = {
       submit: "Napravi račun",
       haveAccount: "Već imaš račun?",
       toLogin: "Prijavi se",
-      terms: "Registracijom prihvataš Pravila korištenja i Politiku privatnosti.",
+      terms: "Registracijom prihvataš [Pravila korištenja](/pravila) i [Politiku privatnosti](/privatnost).",
     },
     fields: {
       name: "Ime i prvo slovo prezimena",
@@ -504,7 +508,8 @@ export const bs = {
     unread: (n: number) => (n === 1 ? "1 nova" : `${n} nove`),
     read: "Pročitano",
     backToList: "Svi razgovori",
-    safety: "Ne plaćaj unaprijed nekome koga ne poznaješ. Adresu i telefon podijeli tek kad se dogovorite.",
+    safety:
+      "Ne plaćaj unaprijed nekome koga ne poznaješ. Adresu i telefon podijeli tek kad se dogovorite. [Više savjeta](/savjeti-za-sigurnost)",
     errors: {
       empty: "Poruka je prazna.",
       tooLong: "Poruka može imati najviše 4000 znakova.",
@@ -595,6 +600,7 @@ export const bs = {
     rights: (year: number) => `© ${year} Pripazi. Sva prava zadržana.`,
     noPayments: "Pripazi ne učestvuje u plaćanju između korisnika.",
   },
+  info: bsInfo,
 } as const;
 
 export type Dictionary = typeof bs;

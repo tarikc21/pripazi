@@ -72,7 +72,8 @@ export default async function ListingPage({ params }: PageProps<"/oglas/[slug]">
   const price = formatPrice(listing.priceMin, listing.priceMax, listing.currency) ?? t.listing.priceByAgreement;
   // Poruka: /poruke/novi sam traži prijavu i vraća nazad (PLAN.md 4)
   const messageHref = `/poruke/novi?oglas=${slug}`;
-  const loginToReport = `/prijava?next=${encodeURIComponent(`/oglas/${slug}`)}`;
+  // Prijava ide preko kontakt forme dok ne bude posebnog dugmeta za prijave (PLAN.md Faza 2)
+  const reportHref = `/kontakt?tema=prijava&stranica=${encodeURIComponent(`/oglas/${slug}`)}`;
   const listHref = isOffer ? "/nudim" : "/trazim";
 
   const serviceLd = isOffer
@@ -237,13 +238,15 @@ export default async function ListingPage({ params }: PageProps<"/oglas/[slug]">
                 </li>
               ))}
             </ul>
-            <Link
-              href={loginToReport}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-danger hover:underline"
-            >
-              <FlagIcon className="size-4" aria-hidden />
-              {P.report}
-            </Link>
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 text-sm font-semibold">
+              <Link href="/savjeti-za-sigurnost" className="inline-flex min-h-10 items-center text-primary hover:underline">
+                {P.safetyMore}
+              </Link>
+              <Link href={reportHref} className="inline-flex min-h-10 items-center gap-1.5 text-danger hover:underline">
+                <FlagIcon className="size-4" aria-hidden />
+                {P.report}
+              </Link>
+            </div>
           </div>
         </aside>
       </Container>

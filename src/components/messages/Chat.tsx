@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { markReadAction, sendMessageAction } from "@/lib/message-actions";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { Avatar } from "@/components/ui/Avatar";
+import { RichText } from "@/components/info/RichText";
 
 const M = t.messages;
 
@@ -140,7 +141,9 @@ export function Chat({ conversationId, me, other, listing, initial, toolbar }: P
       <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain bg-bg px-4 py-5" aria-live="polite">
         <p className="mx-auto mb-4 flex max-w-md items-start gap-2 rounded-2xl bg-bg-soft p-3 text-xs text-muted">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-          {M.safety}
+          <span>
+            <RichText text={M.safety} />
+          </span>
         </p>
         {messages.map((m, i) => {
           const mine = m.senderId === me;

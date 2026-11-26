@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
 import { AlertCircle, Eye, EyeOff, Globe2, Loader2, MailCheck, MapPin } from "lucide-react";
 import { t } from "@/i18n";
@@ -8,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { signInAction, signInWithGoogleAction, signUpAction, type AuthState } from "@/lib/auth-actions";
 import { Select } from "@/components/ui/Select";
 import { ButtonLink } from "@/components/ui/Button";
+import { RichText } from "@/components/info/RichText";
 
 const F = t.auth.fields;
 
@@ -219,9 +219,7 @@ export function RegisterForm({ next, cities, countries }: { next: string; cities
 
       <SubmitButton pending={pending}>{t.auth.register.submit}</SubmitButton>
       <p className="text-center text-xs text-muted">
-        <Link href="/pravila" className="hover:text-primary">
-          {t.auth.register.terms}
-        </Link>
+        <RichText text={t.auth.register.terms} />
       </p>
     </form>
   );
